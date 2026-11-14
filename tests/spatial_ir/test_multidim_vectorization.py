@@ -1,4 +1,5 @@
-"""Tests for lowering affine loop nests to DSD operations.
+"""
+Tests for lowering affine loop nests to DSD operations.
 
 A sequential nest such as
 
@@ -23,15 +24,6 @@ import pytest
 from spada.lowering.spatial_ir_to_csl import lower_spatial_ir_to_csl
 from spada.syntax.csl import dsd_ops, preprocessing
 from spada.syntax.spatial_ir import parser, passes
-
-
-@pytest.fixture(autouse=True)
-def _restore_dsd_flag():
-    # ``disable_dsd=True`` sets a module-level flag that lowering never clears
-    saved = dsd_ops.DISABLE_DSD
-    dsd_ops.DISABLE_DSD = False
-    yield
-    dsd_ops.DISABLE_DSD = saved
 
 
 def _kernel(body: str, ta: str = 'f32', tx: str = None, tz: str = None, extra: str = '', extra_arg: str = '') -> str:
@@ -238,7 +230,6 @@ def _check(body: str, expect: list[str] = (), forbid: list[str] = (), reference=
     """
     code = _kernel(body, **kw)
     dsd_code = _lower(code)
-    dsd_ops.DISABLE_DSD = False
     for pattern in expect:
         assert re.search(pattern, dsd_code), f'{pattern!r} not in:\n{dsd_code}'
     for pattern in forbid:
@@ -249,7 +240,6 @@ def _check(body: str, expect: list[str] = (), forbid: list[str] = (), reference=
         want = reference({k: v.copy() for k, v in inputs.items()})
     else:
         want = _interpret(_lower(code, disable_dsd=True), inputs)
-        dsd_ops.DISABLE_DSD = False
     for name in inputs:
         np.testing.assert_array_equal(got[name], want[name], err_msg=f'{name} differs\n{dsd_code}')
     return dsd_code
@@ -475,9 +465,134 @@ def test_pass_output_is_a_loop_around_a_map():
     assert preprocessing.vectorize_affine_loops(block, dtypes) == 1
     ir = block.compute.statements[0].as_ir()
     assert ir.startswith('for') and 'map' in ir and 'fmac(' in ir.replace('(z', '(z')
-    dsd_ops.DISABLE_DSD = True
-    block, dtypes = _block(_LOOPS.format(stmt='z[k] = z[k] + A[k*K+l] * x[l]'))
-    assert preprocessing.vectorize_affine_loops(block, dtypes) == 0
+    with dsd_ops.dsd_detection(enabled=False):
+        block, dtypes = _block(_LOOPS.format(stmt='z[k] = z[k] + A[k*K+l] * x[l]'))
+        assert preprocessing.vectorize_affine_loops(block, dtypes) == 0
+
+
+# ---------------------------------------------------------------------------------------------
+# Compiler options and isolation: use public entry points, without resetting module flags
+
+_AFFINE_BODY = 'for i16 k, i16 l in [0:K, 0:K] { z[k] = z[k] + A[k*K+l] * x[l] }'
+_EXPLICIT_MAP = 'await map i16 k in [0:K*K] { x[k] = x[k] + 1.0 }'
+_CALLBACK_MAP = 'await map i16 k in [0:K*K] { x[k] = x[k] * x[k] + 1.0 }'
+
+
+@pytest.mark.parametrize('vectorize', [False, True])
+@pytest.mark.parametrize('disable_dsd', [False, True])
+def test_affine_toggle_preserves_other_dsd_operations(vectorize, disable_dsd, monkeypatch):
+    calls = []
+    vectorizer = preprocessing.vectorize_affine_loops
+
+    def record_call(*args):
+        calls.append(True)
+        return vectorizer(*args)
+
+    monkeypatch.setattr(preprocessing, 'vectorize_affine_loops', record_call)
+    code = _lower(_kernel(_EXPLICIT_MAP + '\n' + _AFFINE_BODY),
+                  vectorize_affine_loops=vectorize, disable_dsd=disable_dsd)
+    assert ('@fmacs(' in code) == (vectorize and not disable_dsd)
+    assert ('@fadds(' in code) == (not disable_dsd)
+    assert bool(calls) == (vectorize and not disable_dsd)
+
+
+def test_lowering_options_do_not_leak_between_calls():
+    source = _kernel(_EXPLICIT_MAP + '\n' + _AFFINE_BODY)
+    expected = _lower(source)
+    for options in ({'disable_dsd': True}, {'vectorize_affine_loops': False},
+                    {'disable_dsd': True, 'vectorize_affine_loops': False}):
+        assert '@fmacs(' not in _lower(source, **options)
+        assert _lower(source) == expected
+
+
+@pytest.mark.parametrize('options, vectorized', [
+    ({'task_fusion': False}, True),
+    ({'prune_memory': False}, True),
+    ({'copy_elision': False, 'prune_memory': False}, False),
+    ({'disable_asynchronous': True}, True),
+    ({'task_id_recycling': False, 'close_elision': False, 'disable_switching': True}, True),
+])
+def test_affine_toggle_with_other_pass_options(options, vectorized):
+    source = _kernel(_AFFINE_BODY)
+    enabled = _lower(source, vectorize_affine_loops=True, **options)
+    disabled = _lower(source, vectorize_affine_loops=False, **options)
+    assert ('@fmacs(' in enabled) == vectorized
+    assert '@fmacs(' not in disabled
+    if not vectorized:
+        # Without copy elision, the full-array copies conflict with the strided
+        # DSD. Enabling the pass must preserve the existing scalar fallback.
+        assert enabled == disabled
+        return
+    inputs = _inputs()
+    got, want = _interpret(enabled, inputs), _interpret(disabled, inputs)
+    for name in inputs:
+        np.testing.assert_array_equal(got[name], want[name])
+
+
+def test_dsd_context_restores_nested_policy():
+    block, dtypes = _block('await map i16 k in [0:K*K] { z[k] = A[k] + x[k] }')
+    stmt = block.compute.statements[0]
+    assert dsd_ops.get_dsd_op(dtypes, stmt) == '@fadds'
+    with dsd_ops.dsd_detection(enabled=False):
+        assert dsd_ops.get_dsd_op(dtypes, stmt) is None
+        # A nested compilation selects its own explicit policy and restores the caller's.
+        assert '@fmacs(' in _lower(_kernel(_AFFINE_BODY))
+        assert dsd_ops.get_dsd_op(dtypes, stmt) is None
+    assert dsd_ops.get_dsd_op(dtypes, stmt) == '@fadds'
+
+
+@pytest.mark.parametrize('frontend', ['local', 'appliance'])
+@pytest.mark.parametrize('flags, affine, dsd', [
+    ([], True, True),
+    (['--disable-affine-vectorization'], False, True),
+    (['--disable-dsd'], False, False),
+    (['--disable-affine-vectorization', '--disable-dsd'], False, False),
+])
+def test_compiler_frontends_forward_affine_toggle(frontend, flags, affine, dsd, tmp_path):
+    from click.testing import CliRunner
+    from spada.cli.compiler import compile_spatial_ir
+    from spada.cli.appliance_compiler import compile_spatial_ir_appliance
+    command = compile_spatial_ir if frontend == 'local' else compile_spatial_ir_appliance
+    source = tmp_path / 'input.sptl'
+    source.write_text(_kernel(_EXPLICIT_MAP + '\n' + _AFFINE_BODY))
+    output = tmp_path / 'output'
+    result = CliRunner().invoke(command, [str(source), str(output), '-p', 'K=4', '--generate-only', *flags])
+    assert result.exit_code == 0, result.output
+    code = (output / 'code_0_0.csl').read_text()
+    assert ('@fmacs(' in code) == affine
+    assert ('@fadds(' in code) == dsd
+
+
+def test_generate_program_restores_options_after_success_and_failure(tmp_path, monkeypatch):
+    from spada.cli.compiler import generate_program
+    from spada.lowering import spatial_ir_to_csl as s2c
+    source = tmp_path / 'input.sptl'
+    source.write_text(_kernel(_CALLBACK_MAP + '\n' + _AFFINE_BODY))
+    output = tmp_path / 'output'
+
+    def generate(**options):
+        generate_program(str(source), str(output), ['K=4'], **options)
+        return re.sub(r'map_callback_\d+', 'map_callback', (output / 'code_0_0.csl').read_text())
+
+    expected = generate()
+    assert '@map(' in expected and '@fmacs(' in expected
+    disabled = dict(disable_map=True, disable_dsd=True, vectorize_affine_loops=False)
+    code = generate(**disabled)
+    assert '@map(' not in code and '@fmacs(' not in code
+    assert generate() == expected
+    # --disable-map controls callback generation independently of affine DSD detection.
+    code = generate(disable_map=True)
+    assert '@map(' not in code and '@fmacs(' in code
+    assert generate() == expected
+
+    def fail(*args, **kwargs):
+        raise RuntimeError('deliberate code-generation failure')
+
+    with monkeypatch.context() as patch:
+        patch.setattr(s2c, '_collect_unique_dsds', fail)
+        with pytest.raises(RuntimeError, match='deliberate code-generation failure'):
+            generate(**disabled)
+    assert generate() == expected
 
 
 # ---------------------------------------------------------------------------------------------
@@ -501,13 +616,12 @@ _VECTORIZED = {
 }
 
 
-def _lower_sample(path: str, tmp_path: Path, vectorize: bool, monkeypatch) -> dict[str, str] | type:
+def _lower_sample(path: str, tmp_path: Path, vectorize: bool) -> dict[str, str] | type:
     """
     Lowered files of a sample, or the type of the last exception if it does not lower for any of a few
     small parameter values (which samples lower depends on the architecture, ``WSE_ARCH``).
     """
     from spada.cli.compiler import generate_program
-    monkeypatch.setattr(preprocessing, 'VECTORIZE_AFFINE_LOOPS', vectorize)
     failure = Exception
     for value in (4, 2, 8):
         kernel = parser.parse_file(str(_ROOT / path))
@@ -515,7 +629,7 @@ def _lower_sample(path: str, tmp_path: Path, vectorize: bool, monkeypatch) -> di
         out = tmp_path / f'{vectorize}_{value}'
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                generate_program(str(_ROOT / path), str(out), params)
+                generate_program(str(_ROOT / path), str(out), params, vectorize_affine_loops=vectorize)
         except Exception as e:
             failure = type(e)
             continue
@@ -525,9 +639,9 @@ def _lower_sample(path: str, tmp_path: Path, vectorize: bool, monkeypatch) -> di
 
 
 @pytest.mark.parametrize('path', _SAMPLES)
-def test_samples_lower_and_only_vectorized_ones_change(path, tmp_path, monkeypatch):
-    without = _lower_sample(path, tmp_path, False, monkeypatch)
-    with_pass = _lower_sample(path, tmp_path, True, monkeypatch)
+def test_samples_lower_and_only_vectorized_ones_change(path, tmp_path):
+    without = _lower_sample(path, tmp_path, False)
+    with_pass = _lower_sample(path, tmp_path, True)
     if isinstance(without, type):
         # Not lowerable on this architecture whatever the pass does: it must not change that
         assert with_pass is without, f'{path} lowers with the pass but not without it' if not isinstance(

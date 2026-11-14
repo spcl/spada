@@ -1,3 +1,5 @@
+from contextlib import contextmanager
+from contextvars import ContextVar
 from io import StringIO
 from typing import Optional
 from spada.syntax.csl.structures import UniqueDSDDict
@@ -329,7 +331,17 @@ def emit_async_block(statement: spir.AsyncBlock, dsds: UniqueDSDDict, dtypes: di
     return result
 
 
-DISABLE_MAPS = False
+_map_detection_enabled = ContextVar('map_detection_enabled', default=True)
+
+
+@contextmanager
+def map_detection(enabled: bool):
+    """Scope the legacy @map option to one compiler invocation."""
+    token = _map_detection_enabled.set(enabled)
+    try:
+        yield
+    finally:
+        _map_detection_enabled.reset(token)
 
 
 def _is_map_compatible(statement: spir.MapStatement, dsds: UniqueDSDDict, dtypes: dict[spir.Identifier,
@@ -342,7 +354,7 @@ def _is_map_compatible(statement: spir.MapStatement, dsds: UniqueDSDDict, dtypes
     :param dtypes: The data types dictionary.
     :return: True if the statement is compatible, False otherwise.
     """
-    if DISABLE_MAPS:
+    if not _map_detection_enabled.get():
         return False
 
     def collect_dsd_writes_from_body(body: list[spir.Statement], in_loop: bool = False) -> dict[str, list[bool]]:

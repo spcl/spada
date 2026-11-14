@@ -14,16 +14,11 @@ def preprocess_rectangle(rect: PEBlock):
 def _fma_fusion(rect: PEBlock):
     """
     Detects multiply-accumulate chains and converts them to ``FusedMultiplyAccumulate`` IR nodes.
+
+    TODO: Implement the general form. Currently ``vectorize_affine_loops`` fuses
+    multiply-accumulate expressions only in the affine loops it vectorizes.
     """
 
-
-#: Whether ``acc + b * c`` is fused to a multiply-accumulate where the vectorizer needs one. The
-#: fusion is applied only to the loops ``vectorize_affine_loops`` rewrites; the general
-#: ``_fma_fusion`` above stays a TODO. This is the single switch for that scope.
-FUSE_MAC_IN_VECTORIZED_LOOPS = True
-
-#: Master switch of ``vectorize_affine_loops``. Off, lowering is exactly what it was without the pass.
-VECTORIZE_AFFINE_LOOPS = True
 
 #: Whether a nest may become ``@fmachs`` with a 32-bit DSD multiplicand (f32 accumulator, f32 vector,
 #: f16 scalar), which is what ``get_dsd_op`` returns for that combination. The SDK 2.10 compiler accepts
@@ -55,9 +50,6 @@ def vectorize_affine_loops(rect: PEBlock, dtypes: dict[spir.Identifier, spir.IRT
     :param dtypes: Types of the identifiers of the block.
     :return: The number of loop nests rewritten.
     """
-    from spada.syntax.csl import dsd_ops
-    if dsd_ops.DISABLE_DSD or not VECTORIZE_AFFINE_LOOPS:
-        return 0
     vectorizer = _Vectorizer(rect.compute, dtypes)
     rect.compute = vectorizer.visit(rect.compute)
     return vectorizer.rewritten
@@ -127,10 +119,10 @@ class _Vectorizer(spir.NodeTransformer):
 
         # Every access: one affine index over loop variables, into a 1-D array
         dst = assign.destination
-        slices = [dst] + [n for n in assign.source.walk() if isinstance(n, spir.ArraySlice)]
         if not isinstance(dst, spir.ArraySlice):
             return None
-        forms: dict[spir.ArraySlice, affine.AffineForm] = {}
+        slices = [dst] + [n for n in assign.source.walk() if isinstance(n, spir.ArraySlice)]
+        forms: dict[int, affine.AffineForm] = {}
         for sl in slices:
             if len(sl.indices) != 1 or isinstance(sl.indices[0], spir.RangeExpression):
                 return None
@@ -143,7 +135,9 @@ class _Vectorizer(spir.NodeTransformer):
         if _loop_var_outside_slice(assign.source, loop_set):
             return None
 
-        # Axis: a variable with positive step that strides the destination
+        # Axis: a variable with positive step that strides the destination. Negative
+        # vector strides would need validated DSD base/extent handling; non-axis loops
+        # retain their original iteration order, including negative steps.
         dst_coeffs = forms[id(dst)][0]
         candidates = [i for i, v in enumerate(names) if dst_coeffs.get(v, 0) > 0 and steps[i] > 0]
         if not candidates:
@@ -172,7 +166,9 @@ class _Vectorizer(spir.NodeTransformer):
                 return None
             span += stride * (trip - 1)
 
-        # Each array's DSD: no conflict with other memory DSDs of the array in this block
+        # The single-assignment restriction applies only inside this nest. Other
+        # statements in the PE (e.g., a send of the whole array) can still require
+        # a conflicting memory DSD; lowering supports only one form per array.
         new_forms: dict[spir.Identifier, tuple[str, str]] = {}
         for sl in slices:
             if sl.array in new_forms:
@@ -198,9 +194,7 @@ class _Vectorizer(spir.NodeTransformer):
             return None
 
         # Build the map
-        new_assign = copy.deepcopy(assign)
-        if FUSE_MAC_IN_VECTORIZED_LOOPS:
-            new_assign = _fuse_multiply_accumulate(new_assign, axis)
+        new_assign = _fuse_multiply_accumulate(copy.deepcopy(assign), axis)
         axis_var = copy.deepcopy(loop_vars[axis_pos])
         axis_range = copy.deepcopy(loop_ranges[axis_pos])
         vector_map = spir.MapStatement([axis_var], [axis_range], [new_assign], follow_ranges=True)

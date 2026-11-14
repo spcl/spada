@@ -61,7 +61,8 @@ def lower_spatial_ir_to_csl(kernel: spir.Kernel,
                             prune_memory: bool = True,
                             task_id_recycling: bool = True,
                             close_elision: bool = True,
-                            disable_switching: bool = False) -> list[CodeFile]:
+                            disable_switching: bool = False,
+                            vectorize_affine_loops: bool = True) -> list[CodeFile]:
     """
     Lowers a routed Spatial IR kernel into Cerebras CSL code.
 
@@ -78,6 +79,8 @@ def lower_spatial_ir_to_csl(kernel: spir.Kernel,
     :param close_elision: If True, removes stream closes that no router has to act on.
     :param disable_switching: If True, emits one route configuration per stream instead of merging
                               them into router switch positions.
+    :param vectorize_affine_loops: If True, vectorizes eligible affine loops into DSD operations.
+                                  Has no effect when disable_dsd is True.
     :return: List of code-file objects that can be written to files. See ``write_code_to_files``.
     """
     # PRECONDITION: Rectangles of dataflow/compute/place do not intersect (comes from Spatial IR)
@@ -161,7 +164,8 @@ def lower_spatial_ir_to_csl(kernel: spir.Kernel,
         rect_code, color_map = generate_rectangle(kernel, rect, routing_instructions, scalar_arguments, use_memcpy_mode,
                                                   stream_rects, channel_to_color, disable_benchmarking,
                                                   disable_asynchronous, disable_dsd, task_fusion,
-                                                  task_id_recycling)
+                                                  task_id_recycling,
+                                                  vectorize_affine_loops=vectorize_affine_loops)
         color_maps.append(color_map)
         csl_codes.append(CodeFile(csl_name, rect_code))
 
@@ -326,14 +330,33 @@ def generate_rectangle(kernel: spir.Kernel,
                        disable_asynchronous: bool = False,
                        disable_dsd: bool = False,
                        task_fusion: bool = True,
-                       task_id_recycling: bool = True) -> tuple[str, dict[str, int]]:
+                       task_id_recycling: bool = True,
+                       vectorize_affine_loops: bool = True) -> tuple[str, dict[str, int]]:
+    # Task creation/fusion, field pruning and emission must all see the same
+    # DSD policy. Restore it on return or exception, including nested calls.
+    with dsd_ops.dsd_detection(enabled=not disable_dsd):
+        return _generate_rectangle(kernel, rect, routing_instructions, scalar_arguments, use_memcpy_mode,
+                                   stream_extents, channel_to_color, disable_benchmarking, disable_asynchronous,
+                                   task_fusion, task_id_recycling,
+                                   vectorize_affine_loops=vectorize_affine_loops and not disable_dsd)
+
+
+def _generate_rectangle(kernel: spir.Kernel,
+                        rect: Rectangle[PEBlock],
+                        routing_instructions: list[str],
+                        scalar_arguments: list[str],
+                        use_memcpy_mode: bool,
+                        stream_extents: analysis.StreamExtents,
+                        channel_to_color: dict[int, int],
+                        disable_benchmarking: bool,
+                        disable_asynchronous: bool,
+                        task_fusion: bool,
+                        task_id_recycling: bool,
+                        vectorize_affine_loops: bool) -> tuple[str, dict[str, int]]:
     # Code generation carets
     header = StringIO()
     current_code = StringIO()
     footer = StringIO()
-
-    if disable_dsd:
-        dsd_ops.DISABLE_DSD = True
 
     header.write("""
 param memcpy_params;
@@ -362,7 +385,7 @@ const sys_mod = @import_module("<memcpy/memcpy>", memcpy_params);
         dtypes = _collect_identifier_types(rect.metadata, kernel.arguments)
 
     # Turn affine loop nests into maps over DSDs where the DSD operation classifier accepts them
-    if preprocessing.vectorize_affine_loops(rect.metadata, dtypes):
+    if vectorize_affine_loops and preprocessing.vectorize_affine_loops(rect.metadata, dtypes):
         dtypes = _collect_identifier_types(rect.metadata, kernel.arguments)
 
     benchmark_code = _generate_benchmarking_code(header, disable_benchmarking)

@@ -93,7 +93,8 @@ def compile_spatial_ir_appliance(input_file: str, output_folder: str, param: lis
                                  resource_cpu: Optional[int], resource_mem: Optional[int], check_version: bool,
                                  disable_benchmarking: bool, disable_asynchronous: bool, disable_dsd: bool,
                                  disable_map: bool, disable_task_fusion: bool, disable_task_recycling: bool,
-                                 disable_copy_elision: bool, disable_close_elision: bool, disable_switching: bool):
+                                 disable_copy_elision: bool, disable_close_elision: bool, disable_switching: bool,
+                                 disable_affine_vectorization: bool):
     program = generate_program(
         input_file,
         output_folder,
@@ -109,6 +110,7 @@ def compile_spatial_ir_appliance(input_file: str, output_folder: str, param: lis
         disable_copy_elision=disable_copy_elision,
         disable_close_elision=disable_close_elision,
         disable_switching=disable_switching,
+        vectorize_affine_loops=not disable_affine_vectorization,
     )
 
     if generate_only:

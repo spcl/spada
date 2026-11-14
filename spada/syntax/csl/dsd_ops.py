@@ -2,6 +2,8 @@
 Parses DSD operations from IR nodes.
 """
 import copy
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Literal, Optional
 from spada.syntax.spatial_ir import irnodes as spir, affine
@@ -553,7 +555,17 @@ def _is_scalar_element(expr: spir.SpatialNode, axes: set[spir.Identifier]) -> bo
     return not any(isinstance(n, spir.Identifier) and n in axes for idx in expr.indices for n in idx.walk())
 
 
-DISABLE_DSD = False
+_dsd_detection_enabled = ContextVar('dsd_detection_enabled', default=True)
+
+
+@contextmanager
+def dsd_detection(enabled: bool):
+    """Scope DSD detection consistently across all lowering passes, even on failure."""
+    token = _dsd_detection_enabled.set(enabled)
+    try:
+        yield
+    finally:
+        _dsd_detection_enabled.reset(token)
 
 
 def get_dsd_op(dtypes: dict[spir.Identifier, spir.IRType],
@@ -564,7 +576,7 @@ def get_dsd_op(dtypes: dict[spir.Identifier, spir.IRType],
     This is used in lowering to CSL to determine whether a DSD operation can be used directly vs. creating
     a data task.
     """
-    if DISABLE_DSD:
+    if not _dsd_detection_enabled.get():
         return None
     if not isinstance(stmt, spir.AssignmentStatement) and len(stmt.body) == 0:
         # No-op
