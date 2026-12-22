@@ -19,7 +19,7 @@ from spada.syntax.csl import benchmarking as cslbench
 from spada.syntax.csl import structures as cslstruct
 from spada.syntax.csl import routing as cslrouting
 from spada.syntax.csl import task_recycling, prune_unused_fields as csl_pruning
-from spada.syntax.csl.codefile import CodeFile
+from spada.syntax.csl.codefile import CodeFile, ModuleHeader
 from spada.syntax.csl.statements import name_to_csl, dtype_as_csl, expr_to_csl
 
 UniqueDSDDict = cslstruct.UniqueDSDDict
@@ -327,7 +327,7 @@ def generate_rectangle(kernel: spir.Kernel,
                        task_fusion: bool = True,
                        task_id_recycling: bool = True) -> tuple[str, dict[str, int]]:
     # Code generation carets
-    header = StringIO()
+    header = ModuleHeader()
     current_code = StringIO()
     footer = StringIO()
 
@@ -1379,7 +1379,7 @@ def _generate_data_task_slot(
     rect: PEBlock,
     slot: task_recycling.DataTaskSlot,
     current_code: StringIO,
-    header: StringIO,
+    header: ModuleHeader,
     dsds: UniqueDSDDict,
     dtypes: dict[spir.Identifier, spir.IRType],
     tasks: list[tdag.CSLTask],
@@ -1454,7 +1454,7 @@ def _generate_data_task_body(
     task_index: int,
     task: tdag.CSLTask,
     current_code: StringIO,
-    header: StringIO,
+    header: ModuleHeader,
     dsds: UniqueDSDDict,
     dtypes: dict[spir.Identifier, spir.IRType],
     tasks: list[tdag.CSLTask],
@@ -1526,7 +1526,7 @@ def _generate_task_code(rect: PEBlock,
                         task_index: int,
                         task: tdag.CSLTask,
                         current_code: StringIO,
-                        header: StringIO,
+                        header: ModuleHeader,
                         footer: StringIO,
                         dsds: UniqueDSDDict,
                         dtypes: dict[spir.Identifier, spir.IRType],

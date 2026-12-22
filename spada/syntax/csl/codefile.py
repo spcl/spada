@@ -3,7 +3,17 @@ CSL code generation functionality related to code files.
 """
 
 from dataclasses import dataclass
+from io import StringIO
+from itertools import count
 import os
+
+
+class ModuleHeader(StringIO):
+    """Collect declarations and allocate map callback IDs for one CSL module."""
+
+    def __init__(self):
+        super().__init__()
+        self.map_callback_ids = count()
 
 
 @dataclass
