@@ -62,6 +62,8 @@ def codegen_options(func):
                      help='Disable benchmarking code generation (and memory overhead)'),
         click.option('--disable-asynchronous', is_flag=True, help='Disable asynchronous task code generation'),
         click.option('--disable-dsd', is_flag=True, help='Disable DSD operation detection and code generation'),
+        click.option('--disable-affine-vectorization', is_flag=True,
+                     help='Disable affine-loop vectorization while retaining other DSD optimizations'),
         click.option('--disable-map', is_flag=True, help='Disable @map operation detection and code generation'),
         click.option('--disable-task-fusion', is_flag=True, help='Disable task fusion optimization'),
         click.option('--disable-task-recycling', is_flag=True, help='Disable task ID recycling'),
@@ -78,7 +80,8 @@ def generate_program(input_file: str, output_folder: str, param: list[str] = (),
                      disable_benchmarking: bool = False, disable_asynchronous: bool = False, disable_dsd: bool = False,
                      disable_map: bool = False, disable_task_fusion: bool = False,
                      disable_task_recycling: bool = False, disable_copy_elision: bool = False,
-                     disable_close_elision: bool = False, disable_switching: bool = False) -> GeneratedProgram:
+                     disable_close_elision: bool = False, disable_switching: bool = False,
+                     vectorize_affine_loops: bool = True) -> GeneratedProgram:
     """
     Lower a Spatial IR file to CSL and write the sources plus ``metadata.json`` into ``output_folder``.
 
@@ -128,22 +131,21 @@ def generate_program(input_file: str, output_folder: str, param: list[str] = (),
         # If no stream arguments are present, default to non-memcpy mode
         using_memcpy_mode = False
 
-    if disable_map:
-        from spada.syntax.csl import statements
-        statements.DISABLE_MAPS = True
-
     # Lower the spatial IR to CSL
-    csl_files = s2c.lower_spatial_ir_to_csl(
-        kernel,
-        disable_benchmarking=disable_benchmarking,
-        disable_asynchronous=disable_asynchronous,
-        disable_dsd=disable_dsd,
-        task_fusion=not disable_task_fusion,
-        copy_elision=not disable_copy_elision,
-        task_id_recycling=not disable_task_recycling,
-        close_elision=not disable_close_elision,
-        disable_switching=disable_switching,
-    )
+    from spada.syntax.csl import statements
+    with statements.map_detection(enabled=not disable_map):
+        csl_files = s2c.lower_spatial_ir_to_csl(
+            kernel,
+            disable_benchmarking=disable_benchmarking,
+            disable_asynchronous=disable_asynchronous,
+            disable_dsd=disable_dsd,
+            task_fusion=not disable_task_fusion,
+            copy_elision=not disable_copy_elision,
+            task_id_recycling=not disable_task_recycling,
+            close_elision=not disable_close_elision,
+            disable_switching=disable_switching,
+            vectorize_affine_loops=vectorize_affine_loops,
+        )
 
     # Create output folder if it doesn't exist
     os.makedirs(output_folder, exist_ok=True)
@@ -258,7 +260,7 @@ def compile_spatial_ir(input_file: str, output_folder: str, param: list[str], of
                        generate_only: bool, disable_benchmarking: bool,
                        disable_asynchronous: bool, disable_dsd: bool, disable_map: bool,
                        disable_task_fusion: bool, disable_task_recycling: bool, disable_copy_elision: bool,
-                       disable_close_elision: bool, disable_switching: bool):
+                       disable_close_elision: bool, disable_switching: bool, disable_affine_vectorization: bool):
     program = generate_program(
         input_file,
         output_folder,
@@ -274,6 +276,7 @@ def compile_spatial_ir(input_file: str, output_folder: str, param: list[str], of
         disable_copy_elision=disable_copy_elision,
         disable_close_elision=disable_close_elision,
         disable_switching=disable_switching,
+        vectorize_affine_loops=not disable_affine_vectorization,
     )
 
     if generate_only:

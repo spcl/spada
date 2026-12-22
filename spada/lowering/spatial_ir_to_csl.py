@@ -6,10 +6,11 @@ from collections import defaultdict
 import copy
 import functools
 from io import StringIO
+from typing import Optional
 import textwrap
 from spada.lowering import fabric_occupancy, wse3
 from spada.syntax.common.types import BIT_WIDTH
-from spada.syntax.spatial_ir import irnodes as spir, canonicalization, analysis, passes
+from spada.syntax.spatial_ir import irnodes as spir, canonicalization, analysis, passes, affine
 from spada.syntax.spatial_ir import copy_elimination
 from spada.syntax.spatial_ir import canonical_subgrids
 from spada.syntax.spatial_ir import stream_lifetime
@@ -60,7 +61,8 @@ def lower_spatial_ir_to_csl(kernel: spir.Kernel,
                             prune_memory: bool = True,
                             task_id_recycling: bool = True,
                             close_elision: bool = True,
-                            disable_switching: bool = False) -> list[CodeFile]:
+                            disable_switching: bool = False,
+                            vectorize_affine_loops: bool = True) -> list[CodeFile]:
     """
     Lowers a routed Spatial IR kernel into Cerebras CSL code.
 
@@ -77,6 +79,8 @@ def lower_spatial_ir_to_csl(kernel: spir.Kernel,
     :param close_elision: If True, removes stream closes that no router has to act on.
     :param disable_switching: If True, emits one route configuration per stream instead of merging
                               them into router switch positions.
+    :param vectorize_affine_loops: If True, vectorizes eligible affine loops into DSD operations.
+                                  Has no effect when disable_dsd is True.
     :return: List of code-file objects that can be written to files. See ``write_code_to_files``.
     """
     # PRECONDITION: Rectangles of dataflow/compute/place do not intersect (comes from Spatial IR)
@@ -160,7 +164,8 @@ def lower_spatial_ir_to_csl(kernel: spir.Kernel,
         rect_code, color_map = generate_rectangle(kernel, rect, routing_instructions, scalar_arguments, use_memcpy_mode,
                                                   stream_rects, channel_to_color, disable_benchmarking,
                                                   disable_asynchronous, disable_dsd, task_fusion,
-                                                  task_id_recycling)
+                                                  task_id_recycling,
+                                                  vectorize_affine_loops=vectorize_affine_loops)
         color_maps.append(color_map)
         csl_codes.append(CodeFile(csl_name, rect_code))
 
@@ -325,14 +330,33 @@ def generate_rectangle(kernel: spir.Kernel,
                        disable_asynchronous: bool = False,
                        disable_dsd: bool = False,
                        task_fusion: bool = True,
-                       task_id_recycling: bool = True) -> tuple[str, dict[str, int]]:
+                       task_id_recycling: bool = True,
+                       vectorize_affine_loops: bool = True) -> tuple[str, dict[str, int]]:
+    # Task creation/fusion, field pruning and emission must all see the same
+    # DSD policy. Restore it on return or exception, including nested calls.
+    with dsd_ops.dsd_detection(enabled=not disable_dsd):
+        return _generate_rectangle(kernel, rect, routing_instructions, scalar_arguments, use_memcpy_mode,
+                                   stream_extents, channel_to_color, disable_benchmarking, disable_asynchronous,
+                                   task_fusion, task_id_recycling,
+                                   vectorize_affine_loops=vectorize_affine_loops and not disable_dsd)
+
+
+def _generate_rectangle(kernel: spir.Kernel,
+                        rect: Rectangle[PEBlock],
+                        routing_instructions: list[str],
+                        scalar_arguments: list[str],
+                        use_memcpy_mode: bool,
+                        stream_extents: analysis.StreamExtents,
+                        channel_to_color: dict[int, int],
+                        disable_benchmarking: bool,
+                        disable_asynchronous: bool,
+                        task_fusion: bool,
+                        task_id_recycling: bool,
+                        vectorize_affine_loops: bool) -> tuple[str, dict[str, int]]:
     # Code generation carets
     header = StringIO()
     current_code = StringIO()
     footer = StringIO()
-
-    if disable_dsd:
-        dsd_ops.DISABLE_DSD = True
 
     header.write("""
 param memcpy_params;
@@ -358,6 +382,10 @@ const sys_mod = @import_module("<memcpy/memcpy>", memcpy_params);
     # Preprocess potential data tasks to convert to loops if possible
     if use_memcpy_mode:
         canonicalization.convert_foreach_data_tasks_to_loops(rect, dtypes)
+        dtypes = _collect_identifier_types(rect.metadata, kernel.arguments)
+
+    # Turn affine loop nests into maps over DSDs where the DSD operation classifier accepts them
+    if vectorize_affine_loops and preprocessing.vectorize_affine_loops(rect.metadata, dtypes):
         dtypes = _collect_identifier_types(rect.metadata, kernel.arguments)
 
     benchmark_code = _generate_benchmarking_code(header, disable_benchmarking)
@@ -848,8 +876,48 @@ def _place_block_storage_bytes(place: spir.PlaceBlock) -> int:
     return sum(_field_storage_bytes(field) for field in place.statements)
 
 
+def _mentions_any(node: spir.ArraySlice, axes: dict[spir.Identifier, spir.RangeExpression]) -> bool:
+    """
+    Whether an array access depends on one of the given index variables (or is a range access).
+    """
+    for ind in node.indices:
+        if isinstance(ind, spir.RangeExpression):
+            return True
+        if any(isinstance(n, spir.Identifier) and n in axes for n in ind.walk()):
+            return True
+    return False
+
+
+def _strided_index(index: spir.Expression, axis: spir.Identifier,
+                   rng: spir.RangeExpression) -> Optional[tuple[str, str]]:
+    """
+    Expresses a 1-D access ``array[index(axis, free...)]`` as a tensor-access expression in
+    ``__index``, with every identifier other than the map variable fixed to zero (the enclosing
+    sequential variables re-enter through ``@increment_dsd_offset`` at the operation, see
+    ``DSDOp.as_csl``).
+
+    :return: A ``(extent, expression)`` pair, or None if the access is not integer-affine in a
+             map variable with a constant range, in which case the caller keeps the plain form.
+    """
+    aff = affine.affine_form(index)
+    bounds = affine.const_range(rng)
+    if aff is None or bounds is None or aff[0].get(axis, 0) <= 0:
+        return None
+    start, stop, step = bounds
+    if step <= 0:
+        return None
+    coeff = aff[0][axis]
+    base = aff[1] + coeff * start
+    stride = coeff * step
+    expr = '__index' if stride == 1 else f'__index * {stride}'
+    if base:
+        expr += f' + {base}' if base > 0 else f' - {-base}'
+    return str(len(range(start, stop, step))), expr
+
+
 def _dsd_from_array(array_candidates: dict[str, tuple[spir.FieldDeclaration, list[int | spir.Expression]]],
-                    node: spir.Identifier | spir.ArraySlice):
+                    node: spir.Identifier | spir.ArraySlice,
+                    map_axes: Optional[dict[spir.Identifier, spir.RangeExpression]] = None):
     ident = node if isinstance(node, spir.Identifier) else node.array
     _, shape = array_candidates[ident.as_ir()]
     if len(shape) == 1:
@@ -873,6 +941,27 @@ def _dsd_from_array(array_candidates: dict[str, tuple[spir.FieldDeclaration, lis
     use_index = len(shape) == 1
 
     if isinstance(node, spir.ArraySlice):
+        if use_index and map_axes:
+            # Only the map variable selects elements; other identifiers are fixed per execution.
+            # A range or offset of the map shows up in the descriptor (extent, stride, base).
+            axes_in_use = {
+                n
+                for ind in node.indices for n in ind.walk() if isinstance(n, spir.Identifier) and n in map_axes
+            }
+            if len(axes_in_use) > 1:
+                raise SyntaxError(f'Expected one index variable in array access, got '
+                                  f'{sorted(a.as_ir() for a in axes_in_use)}.\n  In line {node.lineinfo}')
+            if axes_in_use and len(node.indices) == 1 and not isinstance(node.indices[0], spir.RangeExpression):
+                (axis, ) = axes_in_use
+                strided = _strided_index(node.indices[0], axis, map_axes[axis])
+                if strided is not None:
+                    extent, expression = strided
+                    return cslstruct.MemoryDSD(dsd_type, name_to_csl(node.array), [extent], ['__index'], [expression])
+                # Not integer-affine: keep the plain substitution, other identifiers still excluded
+                far = passes.FindAndReplace({axis: spir.Identifier('__index', 0)})
+                indices = [expr_to_csl(far.visit(copy.deepcopy(ind))) for ind in node.indices]
+                return cslstruct.MemoryDSD(dsd_type, name_to_csl(node.array), extents, ['__index'], indices)
+
         # Find and replace index with __index
         idxvars = [_find_index(ind) for ind in node.indices]
         idxvars = [ind for ind in idxvars if ind is not None]
@@ -1259,11 +1348,16 @@ def _collect_unique_dsds(
                 return
             if not in_scope:
                 return
+            if visitor.map_axes and not _mentions_any(substmt, visitor.map_axes):
+                # Inside a map, an element access that no map variable indexes is one scalar
+                # operand (e.g. ``x[l]`` for an enclosing sequential loop variable ``l``)
+                return
 
-            dsd = _dsd_from_array(array_candidates, substmt)
+            dsd = _dsd_from_array(array_candidates, substmt, visitor.map_axes)
             dsds[substmt.array.as_ir()].append((f"{name_to_csl(substmt.array)}_dsd", dsd))
 
-        DSDVisitor(_visit_dsd, toplevel=not hasattr(stmt, 'body')).visit(stmt)
+        visitor = DSDVisitor(_visit_dsd, toplevel=not hasattr(stmt, 'body'))
+        visitor.visit(stmt)
 
     # Make DSD values in the dictionary unique if equivalent
     for key, dsd_list in dsds.items():
@@ -1303,6 +1397,9 @@ class DSDVisitor(spir.NodeVisitor):
         self.in_map = False
         self.in_for = False
         self.in_assignment = False
+        #: Index variables of the enclosing ``map`` statements and their ranges. Only these select
+        #: the elements a map's DSD walks; any other identifier in an index is fixed per execution.
+        self.map_axes: dict[spir.Identifier, spir.RangeExpression] = {}
         super().__init__()
 
     def visit_ForeachStatement(self, node: spir.ForeachStatement):
@@ -1316,10 +1413,16 @@ class DSDVisitor(spir.NodeVisitor):
         self.in_foreach = old_scope
 
     def visit_MapStatement(self, node: spir.MapStatement):
-        old_scope = self.in_map
+        old_scope, old_axes = self.in_map, self.map_axes
         self.in_map = True
+        if node.follow_ranges:
+            self.map_axes = {
+                **old_axes,
+                **{var.identifier: rng for var, rng in zip(node.variables, node.range_expression)}
+            }
         self.generic_visit(node)
         self.in_map = old_scope
+        self.map_axes = old_axes
 
     def visit_ForStatement(self, node: spir.ForStatement):
         old_scope = self.in_for
