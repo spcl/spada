@@ -693,6 +693,8 @@ def plan_switch_advances(rectangles: list[Rectangle[PEBlock]]) -> int:
     instead, but only on WSE-2 -- a second operation on the same output queue is what drops a
     data wavelet there once a back-pressured send fills it. WSE-3 output queues hold eight words,
     so a traveling ``SWITCH_ADV`` is safe, and origin-pooled destinations still need one.
+    On WSE-2 a blocking acknowledgment from the receiver also makes a separate control safe:
+    the data has drained by the time we issue it.
 
     All routers on the path that hold switch positions and are advanced by a control wavelet must
     therefore advance by the same amount, and that amount is how many wavelets are sent. A close on
@@ -734,7 +736,10 @@ def plan_switch_advances(rectangles: list[Rectangle[PEBlock]]) -> int:
     for rect in rectangles:
         declarations = {d.stream_name: d for d in rect.metadata.dataflow.statements}
         uses = stream_lifetime.collect_stream_uses(rect.metadata.compute)
-        for statement in rect.metadata.compute.statements:
+        statements = rect.metadata.compute.statements
+        deferred = set()
+        after = {}
+        for index, statement in enumerate(statements):
             if not isinstance(statement, spir.CloseStatement):
                 continue
             statement.switch_advance = None
@@ -808,12 +813,86 @@ def plan_switch_advances(rectangles: list[Rectangle[PEBlock]]) -> int:
             # and only a traveling control wavelet moves them. Remote routers still need that
             # wavelet, and a two-position turnaround still needs two of them.
             if not remote_advances and local_advance == 1 and constants.ARCH == 'wse2':
-                statement.advance_data_switch = True
+                acknowledgment = _acknowledgment_after_close(rectangles, rect, declaration, uses, declarations)
+                if statement.completion_name is None and acknowledgment is not None:
+                    statement.switch_advance = amount
+                    deferred.add(index)
+                    after.setdefault(acknowledgment, []).append(statement)
+                else:
+                    statement.advance_data_switch = True
             else:
                 statement.switch_advance = amount
             planned += 1
 
+        if deferred:
+            # Keep the original statement indices valid until all closes have been planned.
+            reordered = []
+            for index, statement in enumerate(statements):
+                if index not in deferred:
+                    reordered.append(statement)
+                reordered.extend(after.get(index, []))
+            rect.metadata.compute.statements = reordered
+
     return planned
+
+
+def _acknowledgment_after_close(rectangles, sender, outgoing, uses, declarations) -> int | None:
+    """Find a blocking acknowledgment from the receiver before the next send on this channel."""
+    offsets = stream_lifetime._stream_path_offsets(outgoing)
+    if not isinstance(outgoing.stream, spir.RelativeStreamDeclaration) or not offsets or len(offsets) != 2:
+        return None
+    dx, dy = offsets[-1]
+    channel = outgoing.stream.routing.resolved_channel
+    close = uses[outgoing.stream_name].close
+    next_uses = [
+        use for name, use in uses.items()
+        if use.uses and use.first_use > close and name in declarations
+        and declarations[name].stream.routing is not None
+        and declarations[name].stream.routing.resolved_channel == channel
+    ]
+    if not next_uses:
+        return None
+    next_use = min(next_uses, key=lambda use: use.first_use)
+    if not next_use.sent or next_use.received:
+        return None
+
+    destination = Rectangle(
+        (sender.x_range[0] + dx, sender.x_range[1] + dx, sender.x_range[2]),
+        (sender.y_range[0] + dy, sender.y_range[1] + dy, sender.y_range[2]), None)
+    receiver = next((rect for rect in rectangles if destination.is_subset_of(rect)), None)
+    if receiver is None:
+        return None
+    receiver_declarations = stream_lifetime._stream_declarations(receiver)
+    remote = receiver_declarations.get(outgoing.stream_name)
+    if remote is None or stream_lifetime.stream_group_key(remote) != stream_lifetime.stream_group_key(outgoing):
+        return None
+    receiver_uses = stream_lifetime.collect_stream_uses(receiver.metadata.compute)
+    receive = receiver_uses.get(outgoing.stream_name)
+    if receive is None or not receive.received or receive.sent or any(
+            not stream_lifetime._is_synchronous(receiver.metadata.compute.statements[index])
+            for index in receive.uses):
+        return None
+
+    statements = sender.metadata.compute.statements
+    for name, use in uses.items():
+        if name not in declarations or not use.received or use.sent or len(use.uses) != 1:
+            continue
+        if not close < use.first_use < next_use.first_use or not stream_lifetime._is_synchronous(
+                statements[use.first_use]):
+            continue
+        ack = declarations[name]
+        if (not isinstance(ack.stream, spir.RelativeStreamDeclaration)
+                or ack.stream.routing is None
+                or ack.stream.routing.resolved_channel == channel
+                or stream_lifetime._stream_path_offsets(ack) != [(0, 0), (-dx, -dy)]):
+            continue
+        reply = receiver_declarations.get(name)
+        if reply is None or stream_lifetime.stream_group_key(reply) != stream_lifetime.stream_group_key(ack):
+            continue
+        sent = receiver_uses.get(name)
+        if sent is not None and sent.sent and not sent.received and sent.first_use > receive.last_use:
+            return use.first_use
+    return None
 
 
 def _find_site(sites, color: int, x_range: tuple[int, int, int], y_range: tuple[int, int, int]):
