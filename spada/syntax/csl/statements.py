@@ -228,16 +228,15 @@ def emit_assignment(statement: spir.AssignmentStatement, dsds: UniqueDSDDict, dt
 
     if isinstance(statement.destination, spir.ArraySlice):
         dst_identifier = statement.destination.array
-        indices = [idx.eval() for idx in statement.destination.indices]
-        indices = [name_to_csl(idx) if isinstance(idx, spir.Identifier) else str(idx) for idx in indices]
+        indices = [emit_expression(idx, dsds, dtypes) for idx in statement.destination.indices]
     else:
         dst_identifier = statement.destination
-        indices = [0]
+        indices = ['0']
 
     # One element assignment
     if isinstance(statement.destination, spir.ArraySlice) or dst_identifier.as_ir() not in dsds:
         if isinstance(dtypes[dst_identifier], spir.ArrayType):
-            dst_expr = name_to_csl(dst_identifier) + f'[{", ".join(map(str, indices))}]'
+            dst_expr = name_to_csl(dst_identifier) + f'[{", ".join(indices)}]'
         else:
             dst_expr = name_to_csl(dst_identifier)
         return f"{dst_expr} = {emit_expression(statement.source, dsds, dtypes)};"
