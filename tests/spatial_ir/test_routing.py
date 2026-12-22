@@ -178,6 +178,33 @@ def test_empty_advance_is_rejected():
         cslrouting.switch_advance_statements('s_switch_dsd', 0)
 
 
+@pytest.mark.parametrize('dx,dy,hops,relay', [
+    (1, 1, '(1, 0), (0, 1)', ('pe_x + 1', 'pe_y', 'WEST', 'SOUTH')),
+    (1, 1, '(0, 1), (1, 0)', ('pe_x', 'pe_y + 1', 'NORTH', 'EAST')),
+    (2, 0, '(1, 0), (1, 0)', ('pe_x + 1', 'pe_y', 'WEST', 'EAST')),
+])
+def test_explicit_multihop_relay(dx, dy, hops, relay):
+    files = _lower_string(f"""
+    kernel @relay<K>(stream<f32, K>[1, 1] readonly inp, stream<f32, K>[1, 1] writeonly out) {{
+        place u16 i, u16 j in [0:3, 0:2] {{ f32[K] buf }}
+        dataflow u16 i, u16 j in [0:3, 0:2] {{
+            stream<f32, K> route = relative_stream({dx}, {dy}) {{ hops = [{hops}], channel = 0 }}
+        }}
+        compute u16 i, u16 j in [0, 0] {{
+            await receive(buf, inp)
+            await send(buf, route)
+        }}
+        compute u16 i, u16 j in [{dx}, {dy}] {{
+            await receive(buf, route)
+            await send(buf, out)
+        }}
+    }}
+    """, K=4)
+    x, y, rx, tx = relay
+    assert (f'@set_color_config({x}, {y}, @get_color(0), '
+            f'.{{ .routes = .{{ .rx = .{{{rx}}}, .tx = .{{{tx}}} }} }});') in files['layout.csl']
+
+
 ###
 # two_phase_split: per-PE elision
 ###

@@ -990,22 +990,21 @@ def _rectangle_route_entries(rect_index: int, rect: Rectangle[PEBlock],
             if received:
                 add((0, 0), color_inbound, (route[0], ), ('RAMP', ), receive_order, stream.stream_name, group)
         else:  # Multi-hop
+            hops = stream.stream.routing.hops
             if sent:
-                first_hop = stream.stream.routing.hops[0]
+                first_hop = hops[0]
                 add((0, 0), color_outbound, ('RAMP', ), (route_dir(*first_hop.offset)[1], ), send_order,
                     stream.stream_name, group)
-                cur_offx = 0
-                cur_offy = 0
-                for hop in stream.stream.routing.hops[1:]:
-                    route = route_dir(*hop.offset)
-                    cur_offx += hop.offset[0]
-                    cur_offy += hop.offset[1]
-                    add((cur_offx, cur_offy), color_outbound, (route[0], ), (route[1], ), send_order,
+                relay_x = relay_y = 0
+                for incoming, outgoing in zip(hops, hops[1:]):
+                    relay_x += incoming.offset[0]
+                    relay_y += incoming.offset[1]
+                    rx_dir = route_dir(*incoming.offset)[0]
+                    tx_dir = route_dir(*outgoing.offset)[1]
+                    add((relay_x, relay_y), color_outbound, (rx_dir, ), (tx_dir, ), send_order,
                         stream.stream_name, group)
             if received:
-                # The receiver only configures itself. Intermediate PEs are configured by the sender
-                # block above, which walks forward through hops[1:] relative to the sender PE.
-                last_hop = stream.stream.routing.hops[-1]
+                last_hop = hops[-1]
                 add((0, 0), color_inbound, (route_dir(*last_hop.offset)[0], ), ('RAMP', ), receive_order,
                     stream.stream_name, group)
 
