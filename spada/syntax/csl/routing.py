@@ -19,6 +19,7 @@ The pieces, in the order they appear below:
 
 See ``irspec/docs/spatial/routing.md`` for the semantics this implements.
 """
+import copy
 from dataclasses import dataclass, field
 from io import StringIO
 
@@ -28,7 +29,7 @@ from spada.syntax.csl import structures as cslstruct
 from spada.syntax.spatial_ir import analysis, shift_bundles, stream_lifetime
 from spada.syntax.spatial_ir import irnodes as spir
 from spada.syntax.spatial_ir.canonicalization import PEBlock
-from spada.syntax.spatial_ir.grid_geometry import Rectangle
+from spada.syntax.spatial_ir.grid_geometry import Rectangle, split_rectangle
 
 
 @dataclass(frozen=True)
@@ -168,6 +169,7 @@ class ColorSwitchPlan:
     positions: list[RouteConfig] = field(default_factory=list)
     ring_mode: bool = False
     filter: 'FilterConfig | None' = None
+    absorb_forwarded_advance: bool = False
 
     def add(self, config: RouteConfig) -> None:
         if self.positions and self.positions[-1] == config:
@@ -188,7 +190,11 @@ class ColorSwitchPlan:
         The switch positions the router actually holds, with both-sided transitions split in two.
         """
         configs, ring = self.cycle
-        return expand_positions(configs, ring)[0]
+        positions = expand_positions(configs, ring)[0]
+        if self.absorb_forwarded_advance:
+            # Keep receiving through the extra control from the preceding turnaround.
+            positions.insert(1, positions[0])
+        return positions
 
     @property
     def uses_switches(self) -> bool:
@@ -544,6 +550,7 @@ def collect_routes(rectangles: list[Rectangle[PEBlock]],
     _check_site_overlap(entries)
     _check_filter_budget(entries)
 
+    chains = _chain_sites(entries, rectangles) if constants.ARCH == 'wse2' else {}
     result = {(rect.x_range[0], rect.y_range[0]): '' for rect in rectangles}
     standalone: list[str] = []
     for site, site_entries in entries.items():
@@ -568,6 +575,14 @@ def collect_routes(rectangles: list[Rectangle[PEBlock]],
         plan = ColorSwitchPlan(filter=_site_filter(site, site_entries))
         for entry in site_entries:
             plan.add(entry.config)
+        if site in chains:
+            # WSE-2 changes TX before RX. The second control thus also reaches
+            # the next router, before that router has received its partial sum.
+            step = chains[site]
+            plan.absorb_forwarded_advance = any(
+                other.color == site.color and entries[other][0].group == site_entries[0].group
+                and _shift(other, *step).intersects(site.as_rectangle())
+                for other in chains)
         plan.validate(site.color, site.describe())
         if site.absolute:
             standalone.append(_standalone_site(site, color, plan, grid_offset))
@@ -682,6 +697,62 @@ def _channel_color_maps(rectangles: list[Rectangle[PEBlock]]) -> list[dict[str, 
     return color_maps
 
 
+def _chain_sites(sites, rectangles):
+    """Find routers that receive a single-hop stream and forward it in the same direction."""
+    result = {}
+    for site, entries in sites.items():
+        if len(entries) != 2:
+            continue
+        receive, send = entries
+        if receive.origin_rect != send.origin_rect or receive.stream != send.stream:
+            continue
+        if receive.config.tx != ('RAMP',) or send.config.rx != ('RAMP',):
+            continue
+        declarations = stream_lifetime._stream_declarations(rectangles[send.origin_rect])
+        declaration = declarations.get(send.stream)
+        if declaration is None or not isinstance(declaration.stream, spir.RelativeStreamDeclaration):
+            continue
+        offsets = stream_lifetime._stream_path_offsets(declaration)
+        if offsets and len(offsets) == 2:
+            result[site] = offsets[-1]
+    return result
+
+
+def _shift(site, dx, dy):
+    x, y = site.x_range, site.y_range
+    return Rectangle((x[0] + dx, x[1] + dx, x[2]), (y[0] + dy, y[1] + dy, y[2]), None)
+
+
+def _split_chain_ends(rectangles, sites):
+    """Separate forwarders whose next or previous neighbor is outside the chain interior."""
+    chains = _chain_sites(sites, rectangles)
+    result = []
+    for index, rect in enumerate(rectangles):
+        parts = [rect]
+        for site, (dx, dy) in chains.items():
+            if sites[site][0].origin_rect != index:
+                continue
+            # Moving the interior back one hop identifies senders that must advance
+            # another forwarder. On WSE-2 the opposite shift also identifies receivers
+            # that see a control forwarded by the previous router.
+            cuts = [_shift(site, -dx, -dy)]
+            if constants.ARCH == 'wse2':
+                cuts.append(_shift(site, dx, dy))
+            for cut in cuts:
+                parts = [piece for part in parts for piece in split_rectangle(part, cut)]
+        for part in parts:
+            if len(parts) > 1:
+                block = copy.deepcopy(part.metadata)
+                for subblock in (block.place, block.dataflow, block.compute):
+                    subblock.subgrid = spir.SubgridExpression.from_tuple(part.x_range, part.y_range)
+                part = Rectangle(part.x_range, part.y_range, block)
+            result.append(part)
+    if len(result) != len(rectangles):
+        rectangles[:] = result
+        return _route_sites(rectangles, _channel_color_maps(rectangles))
+    return sites
+
+
 def plan_switch_advances(rectangles: list[Rectangle[PEBlock]]) -> int:
     """
     Determines, for every ``close`` statement, how many switch advances it has to emit.
@@ -707,6 +778,7 @@ def plan_switch_advances(rectangles: list[Rectangle[PEBlock]]) -> int:
     :raises SyntaxError: If the routers along one path would have to advance by different amounts.
     """
     sites = _route_sites(rectangles, _channel_color_maps(rectangles))
+    sites = _split_chain_ends(rectangles, sites)
 
     # Per site, where each contributed configuration sits in the router's logical sequence, and the
     # hardware switch position each of those configurations maps to.
