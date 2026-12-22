@@ -1,5 +1,5 @@
-from io import StringIO
 from typing import Optional
+from spada.syntax.csl.codefile import ModuleHeader
 from spada.syntax.csl.structures import UniqueDSDDict
 from spada.syntax.csl import dsd_ops
 from spada.syntax.csl import routing
@@ -10,7 +10,7 @@ def generate_csl_statement(statement: spir.Statement,
                            dsds: UniqueDSDDict,
                            dtypes: dict[spir.Identifier, spir.IRType],
                            async_target: Optional[dsd_ops.AsyncTarget],
-                           header_code: StringIO,
+                           header_code: ModuleHeader,
                            in_foreach_or_map: bool = False) -> str:
     """
     Generates a CSL statement from a Spatial IR statement.
@@ -252,7 +252,7 @@ def emit_assignment(statement: spir.AssignmentStatement, dsds: UniqueDSDDict, dt
 
 
 def emit_for(statement: spir.ForStatement, dsds: UniqueDSDDict, dtypes: dict[spir.Identifier, spir.IRType],
-             header_code: StringIO) -> str:
+             header_code: ModuleHeader) -> str:
     """
     Generates a CSL for loop statement from a Spatial IR for loop statement.
 
@@ -303,7 +303,7 @@ def emit_for(statement: spir.ForStatement, dsds: UniqueDSDDict, dtypes: dict[spi
 
 
 def emit_async_block(statement: spir.AsyncBlock, dsds: UniqueDSDDict, dtypes: dict[spir.Identifier, spir.IRType],
-                     async_target: Optional[dsd_ops.AsyncTarget], header_code: StringIO) -> str:
+                     async_target: Optional[dsd_ops.AsyncTarget], header_code: ModuleHeader) -> str:
     """
     Generates a CSL async block statement from a Spatial IR async block statement.
 
@@ -488,7 +488,7 @@ class MapArgumentCollector(spir.NodeVisitor):
 
 
 def emit_map(statement: spir.MapStatement, dsds: UniqueDSDDict, dtypes: dict[spir.Identifier, spir.IRType],
-             header_code: StringIO) -> str:
+             header_code: ModuleHeader) -> str:
     """
     Generates a CSL map statement from a Spatial IR map statement.
 
@@ -512,12 +512,11 @@ def emit_map(statement: spir.MapStatement, dsds: UniqueDSDDict, dtypes: dict[spi
 
     header_code.write(f"\n// Map from {statement.lineinfo}\n")
 
-    # Generate a unique callback function name
-    callback_name = f"map_callback_{id(statement)}"
-
     # Check if compatible with the ``@map`` semantics (see above). If not, emit for loop instead
     if not _is_map_compatible(statement, dsds, dtypes):
         return emit_for(statement, dsds, dtypes, header_code)
+
+    callback_name = f"map_callback_{next(header_code.map_callback_ids)}"
 
     # Collect all variables from expressions recursively
     index_identifiers = set(v.identifier for v in statement.variables)
