@@ -43,7 +43,7 @@ jobs:
   # WSE-2 and WSE-3 share one runner so Singularity and the SDK are installed
   # once.
   test-csl:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     strategy:
       matrix:
