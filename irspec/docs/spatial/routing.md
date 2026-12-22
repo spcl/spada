@@ -80,52 +80,64 @@ where we use the convention that $dx_0 = dy_0 = 0$.
 and record the stream $F$, channel $C$, and corresponding stream edge.
 
 ??? example "Example: Two-phase reduction"
-    In the first phase, PEs 1 and 3 send west to PEs 0 and 2, respectively.
-    In the second phase, PE 2 sends its partial sum to PE 0 through PE 1.
+    Four PEs each start with an array of `K` floats. After reading their inputs,
+    they reduce the arrays in two phases. The final sum is in `out[0]`.
+
+    1. On channel 0, PE 1 sends to PE 0 and PE 3 sends to PE 2. The paths are disjoint.
+    2. On channel 1, PE 2 sends its partial sum to PE 0 through PE 1.
+
     PE 2 waits for its own receive from PE 3, but it can start sending while PE 0
-    is still receiving from PE 1. The second phase therefore uses a different channel.
+    is still receiving from PE 1. Using a different channel for the second phase
+    allows those transfers to overlap.
 
     ```rust
-    // Each PE starts with K values in a.
-    place i16 i, i16 j in [0:4, 0] {
-        f32[K] a
-    }
-    
-    phase {
-      dataflow i32 i, i32 j in [0:4, 0] {
-        stream<f32> hop1 = relative_stream(-1, 0) {
-          hops = [(-1, 0)],
-          channel = 0
-        };
-      }
-      compute i32 i, i32 j in [1:4:2, 0] {
-        await send(a, hop1)
-      }
-      compute i32 i, i32 j in [0:4:2, 0] {
-        await foreach i32 k, f32 x in [0:K], receive(hop1) {
-          a[k] = a[k] + x
+    kernel @reduce<K>(stream<f32, K>[4] readonly inp,
+                      stream<f32, K>[4] writeonly out) {
+        place i16 i, i16 j in [0:4, 0] {
+            f32[K] a
         }
-      }
-    }
 
-    phase {
-      dataflow i32 i, i32 j in [0:4, 0] {
-        stream<f32> hop2 = relative_stream(-2, 0) {
-          hops = [(-1, 0), (-1, 0)],
-          channel = 1
+        phase {
+            compute i32 i, i32 j in [0:4, 0] { await receive(a, inp[i]) }
         }
-      }
 
-      compute i32 i, i32 j in [2, 0] {
-        await send(a, hop2)
-      }
-
-      compute i32 i, i32 j in [0, 0] {
-        await foreach i32 k, f32 x in [0:K], receive(hop2) {
-          a[k] = a[k] + x
+        phase {
+            dataflow i32 i, i32 j in [0:4, 0] {
+                stream<f32> hop1 = relative_stream(-1, 0) {
+                    hops = [(-1, 0)],
+                    channel = 0
+                }
+            }
+            compute i32 i, i32 j in [1:4:2, 0] {
+                await send(a, hop1)
+            }
+            compute i32 i, i32 j in [0:4:2, 0] {
+                await foreach i32 k, f32 x in [0:K], receive(hop1) {
+                    a[k] = a[k] + x
+                }
+            }
         }
-      }
 
+        phase {
+            dataflow i32 i, i32 j in [0:4, 0] {
+                stream<f32> hop2 = relative_stream(-2, 0) {
+                    hops = [(-1, 0), (-1, 0)],
+                    channel = 1
+                }
+            }
+            compute i32 i, i32 j in [2, 0] {
+                await send(a, hop2)
+            }
+            compute i32 i, i32 j in [0, 0] {
+                await foreach i32 k, f32 x in [0:K], receive(hop2) {
+                    a[k] = a[k] + x
+                }
+            }
+        }
+
+        phase {
+            compute i32 i, i32 j in [0:4, 0] { await send(a, out[i]) }
+        }
     }
     ```
 
@@ -160,68 +172,86 @@ two paths, including senders, receivers and intermediate routers.
    finish consuming the last value before the second sender starts sending.
    This requirement also applies when the streams belong to different phases.
 
-If the first receiver is the next sender, it can establish this order locally by
-awaiting the entire receive before closing the first stream and sending on the
-second. When those operations occur on different PEs, the program needs a
-dependency between them.
+The dependency can be local, as when the first receiver is the next sender.
+It can also pass through other PEs. If the transfers are independent, use
+separate channels so that neither has to wait for the other.
 
-### Example: Two sends from the same PE
+??? example "Example: Forwarding an array on one channel"
+    PE 0 sends an array to PE 1, which forwards it to PE 2. Both paths use
+    channel 0. PE 1 is the only shared PE. Its `await receive(a, first)` finishes
+    before it closes `first` and sends on `second`. That local sequence establishes
+    both conditions without a return message.
 
-PE `(0, 0)` sends an array `a` of `K` floats east to `(1, 0)` and then south to
-`(0, 1)`. Both streams use channel 0. Only the sender belongs to both paths.
+    ```rust
+    kernel @forward<K>(stream<f32, K>[1, 1] readonly inp,
+                       stream<f32, K>[1, 1] writeonly out) {
+        place i16 i, i16 j in [0:3, 0] { f32[K] a }
+        dataflow i16 i, i16 j in [0:3, 0] {
+            stream<f32> first = relative_stream(1, 0) { hops = auto, channel = 0 }
+            stream<f32, K> second = relative_stream(1, 0) { hops = auto, channel = 0 }
+        }
+        compute i16 i, i16 j in [0, 0] {
+            await receive(a, inp)
+            await send(a, first)
+            await first.close()
+        }
+        compute i16 i, i16 j in [1, 0] {
+            await receive(a, first)
+            await first.close()
+            await send(a, second)
+        }
+        compute i16 i, i16 j in [2, 0] {
+            await receive(a, second)
+            await send(a, out)
+        }
+    }
+    ```
 
-**Incorrect — only the local uses are ordered.** The sender can reuse its
-buffer after the first `send` completes. The east neighbor may still be waiting
-for data when the south send starts.
+??? example "Example: Sending to two neighbors on separate channels"
+    Here the origin sends the same array to two neighbors. The east and south
+    paths share the sender, so the example uses channel 0 for `east` and channel 1
+    for `south`. The receivers can finish in either order.
 
-```rust
-// Sender (0, 0)
-await send(a, east)
-await east.close()
-await send(a, south)
-```
+    ```rust
+    kernel @reuse<K>(stream<f32, K>[1, 1] readonly inp,
+                     stream<f32, K>[1, 1] writeonly right,
+                     stream<f32, K>[1, 1] writeonly below) {
+        place i16 i, i16 j in [0:2, 0:2] { f32[K] a }
+        dataflow i16 i, i16 j in [0:2, 0:2] {
+            stream<f32> east = relative_stream(1, 0) { hops = auto, channel = 0 }
+            stream<f32, K> south = relative_stream(0, 1) { hops = auto, channel = 1 }
+        }
+        compute i16 i, i16 j in [0, 0] {
+            await receive(a, inp)
+            await send(a, east)
+            await east.close()
+            await send(a, south)
+        }
+        compute i16 i, i16 j in [1, 0] {
+            await receive(a, east)
+            await east.close()
+            await send(a, right)
+        }
+        compute i16 i, i16 j in [0, 1] {
+            await receive(a, south)
+            await send(a, below)
+        }
+    }
+    ```
 
-Closing `east` at the east neighbor as well does not tell the sender when that
-receive finished. Moving the south send to the next phase has the same problem:
-each PE enters the next phase independently.
+    **What would go wrong with a single channel?** The origin could close `east`
+    and send south while the east neighbor was still waiting for data. Moving the
+    south send to the next phase would allow the same execution because each PE
+    advances through its phases independently.
 
-**Correct — the sender waits for the receiver.** The return stream `drained`
-carries a single acknowledgment west on channel 1. Both PEs declare a local
-`f32` variable `ack`.
-
-```rust
-// In the dataflow block
-stream<f32, 1> drained = relative_stream(-1, 0) { hops = auto, channel = 1 }
-```
-
-```rust
-// East neighbor (1, 0)
-await receive(a, east)
-await east.close()
-ack = 1.0
-await send(ack, drained)
-```
-
-```rust
-// Sender (0, 0)
-await send(a, east)
-await east.close()
-await receive(ack, drained)
-await send(a, south)
-```
-
-The east neighbor can send the reply only after receiving all `K` values.
-The sender waits for that reply before sending south. Sending the reply early
-would break this guarantee. So would starting an asynchronous receive for the
-reply and waiting for it only after sending south.
-
-Any dependency that guarantees the same order suffices, including one through
-other PEs. If the transfers can proceed independently, assigning `south` a
-different channel avoids the need for a reply.
+    To reuse channel 0, the east neighbor could acknowledge receipt on a separate
+    channel after consuming all `K` values. The origin must wait for that reply
+    before sending south. An early reply or an unrelated message cannot establish
+    this order.
 
 Repeated sends on the *same* stream follow the
-[stream synchronization rules](spatial.md#streaming-data-with-send). The point-to-point rule above
-does not cover multicast.
+[stream synchronization rules](spatial.md#streaming-data-with-send).
+The point-to-point rule above does not cover multicast.
 
 ## Lowering to Cerebras WSE
 
