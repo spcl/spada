@@ -31,7 +31,8 @@ For kernel arguments, the bound also determines the size of the host-side transf
 A stream without a bound is *unbounded*: it does not send a predetermined number of elements,
 but the sender and receiver must agree on the number of elements sent and received.
 This can be done explicitly (when the size is known from the parameters) or implicitly (by sending a completion signal with/after the last element).
-An unbounded stream must be [closed explicitly](#closing-streams-with-close) before its channel can be reused.
+To reuse an unbounded stream's channel within the same phase, [close the stream](#closing-streams-with-close)
+explicitly and follow the [channel reuse rules](routing.md#channel-reuse).
 
 ### Arrays
 
@@ -499,13 +500,12 @@ stream<T> stream_name = relative_stream(dx, dy) {
 where `hops` is a list of relative hops that the data takes between the sender and receiver.
 Each hop is given by a pair of constant literals, the sum of their absolute value must be 1.
 The sum of all the hops must be equal to the relative position of the stream.
-How many words the stream carries is not stated here but by its type: a bounded
-`stream<T, BOUND>` closes after `BOUND` elements, which is what frees its channel
-(see [Streams](#streams) and [closing streams](#closing-streams-with-close)).
+A bounded stream of type `stream<T, BOUND>`
+[closes locally](#closing-streams-with-close) after `BOUND` elements.
 
-If two messages (elements of a `send`) are routed through a PE simultaneously,
-it must be ensured that they do not share a `channel`.
-Note that the start and end PEs also count as hops implicitly.
+If two point-to-point streams share a channel and a PE, the programmer must
+[order their transfers](routing.md#channel-reuse). The sender and receiver count
+as part of the path, as do all intermediate PEs.
 
 ???+ example "Example: Routing Declaration"
     ```rust
@@ -836,13 +836,13 @@ completion completion_name = stream_name.close();
 await stream_name.close();
 ```
 
-The completion semantics are the same as those of `send` and `receive`: the completion is triggered
-when the close has been *issued* on this PE, not when every other participant has observed it.
+The completion triggers when this PE issues the close. The close ends the
+stream's local *epoch*, the interval that began with its first use on this PE.
 
-The interval between the first use of a stream on a PE and its `close` is called an *epoch* of the
-stream. Only within an epoch may a stream be used. Once a stream has been closed, its
-[`channel`](#routing-declarations) is free and may be reused by another stream; see
-[Semantics of Routing Declarations](../routing#undefined-behavior).
+At the sender, `await send(a, s)` lets the program overwrite `a` safely.
+A subsequent `await s.close()` ends the sender's use of `s`. Neither operation
+waits for the receiver to consume the data. Before reusing the channel on an
+overlapping path, follow the [channel reuse rules](routing.md#channel-reuse).
 
 !!! danger "Error: Use After Close"
     Using a stream after it has been closed on the same PE (with `send`, `receive`, `foreach`, or
@@ -851,48 +851,22 @@ stream. Only within an epoch may a stream be used. Once a stream has been closed
     `close` on another PE is undefined behavior.*
 
 !!! danger "Error: Unclosed Stream"
-    Closing a stream is *collective*: every PE that sends on or receives from a stream must close
-    it. *Failing to close a stream on one of its participants raises a compile error where
-    detectable.*
+    Every PE that sends on or receives from a stream must close it, explicitly or
+    implicitly. Each PE does so independently. The compiler may report missing
+    closes where it can detect them.
 
-A stream that carries a [bound](#streams) closes itself once `BOUND` elements have been transferred;
-an explicit `close` on a bounded stream is redundant but legal. An unbounded stream is only closed
-by an explicit `close`.
+A [bounded stream](#streams) closes implicitly on each PE when that PE has
+transferred `BOUND` elements. An explicit close on a bounded stream is redundant
+but legal. Close an unbounded stream explicitly to end its epoch within a phase.
 
 !!! note "Note: Verification of Bounds"
     Where the number of elements transferred over a bounded stream can be determined statically, it
     must match the stream's bound, otherwise a compile error is raised. Where it cannot be
     determined statically, no diagnostic is emitted.
 
-At the end of a [phase](#phases), every stream that is in scope is implicitly closed. This is
-equivalent to injecting a `close` for each such stream on each participating PE immediately *after*
-the phase's implicit `await` statements. The order matters: the implicit `await`s may be waiting on
-operations that are still using those streams, so the streams are only closed once every such
-operation has completed.
-
-??? example "Example: Reusing a channel within a phase"
-    Two streams that share a channel may be used one after the other in the same phase, as long as
-    the first is closed on every PE it passes through before the second is used.
-    ```rust
-    dataflow i32 i, i32 j in [0:4, 0] {
-      stream<f32> westwards = relative_stream(-1, 0) {
-        hops = [(-1, 0)],
-        channel = 0
-      };
-      stream<f32> eastwards = relative_stream(1, 0) {
-        hops = [(1, 0)],
-        channel = 0
-      };
-    }
-    compute i32 i, i32 j in [0:4, 0] {
-      await send(a, westwards)
-      await westwards.close()
-      await foreach i32 k, f32 x in [0:K], receive(eastwards) {
-        a[k] = x
-      }
-      await eastwards.close()
-    }
-    ```
+At the end of a [phase](#phases), each PE waits for its outstanding operations,
+then implicitly closes any streams still open on that PE. A PE may start its
+next phase while another PE is still receiving data from the previous one.
 
 ### Processing arrays asynchronously with `map`
 

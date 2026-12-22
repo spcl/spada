@@ -1,9 +1,8 @@
 # Semantics of Routing Declarations
 
-Routing declarations must respect the limitations on how `channel`s are used.
-Specifically, it must be avoided that two messages are routed through the same `channel` 
-at the same PE simultaneously.
-
+Two point-to-point streams can share a channel if their paths are disjoint.
+Where their paths share a PE, the programmer must [order the transfers](#channel-reuse)
+so that the first receiver finishes before the next sender starts.
 
 ## Strict Local Order
 
@@ -80,64 +79,72 @@ where we use the convention that $dx_0 = dy_0 = 0$.
 - Moreover, we add the resulting path $(x_1, y_1), \dotsc, (x_1+dx_i, y_1+dy_i), ..., (x_2, y_2)$ to the list of paths $P$
 and record the stream $F$, channel $C$, and corresponding stream edge.
 
-??? example "Example: 2-phase Reduce"
-    For example, the following code correctly sets up
-    a routing declaration for a 1D 2-phase reduce for 4 PEs:
-    It can use a single channel for both phases, as the streams
-    are properly sequenced in different phases.
+??? example "Example: Two-phase reduction"
+    Four PEs each start with an array of `K` floats. After reading their inputs,
+    they reduce the arrays in two phases. The final sum is in `out[0]`.
+
+    1. On channel 0, PE 1 sends to PE 0 and PE 3 sends to PE 2. The paths are disjoint.
+    2. On channel 1, PE 2 sends its partial sum to PE 0 through PE 1.
+
+    PE 2 waits for its own receive from PE 3, but it can start sending while PE 0
+    is still receiving from PE 1. Using a different channel for the second phase
+    allows those transfers to overlap.
+
     ```rust
-    // 1D 2-phase reduce for 4 PEs
-    place i16 i, i16 j in [0:4, 0] {
-        f32[K] a
-    }
-    
-    phase {
-      dataflow i32 i, i32 j in [0:4, 0] {
-        stream<f32> hop1 = relative_stream(-1, 0) {
-          hops = [(-1, 0)],
-          channel = 0
-        };
-      }
-      compute i32 i, i32 j in [1:4:2, 0] {
-        await send(a, hop1)
-      }
-      compute i32 i, i32 j in [0:4:2, 0] {
-        await foreach f32 k, i32 x in [0:K], receive(hop1) {
-          a[k] = a[k] + x
+    kernel @reduce<K>(stream<f32, K>[4] readonly inp,
+                      stream<f32, K>[4] writeonly out) {
+        place i16 i, i16 j in [0:4, 0] {
+            f32[K] a
         }
-      }
-    }
 
-    phase {
-      dataflow i32 i, i32 j in [0:4, 0] {
-        stream<f32> hop2 = relative_stream(-2, 0) {
-          hops = [(-1, 0), (-1, 0)],
-          channel = 0
+        phase {
+            compute i32 i, i32 j in [0:4, 0] { await receive(a, inp[i]) }
         }
-      }
 
-      compute i32 i, i32 j in [2, 0] {
-        await send(a, hop2)
-      }
-
-      compute i32 i, i32 j in [0, 0] {
-        await foreach f32 k, i32 x in [0:K], receive(hop2) {
-          a[k] = a[k] + x
+        phase {
+            dataflow i32 i, i32 j in [0:4, 0] {
+                stream<f32> hop1 = relative_stream(-1, 0) {
+                    hops = [(-1, 0)],
+                    channel = 0
+                }
+            }
+            compute i32 i, i32 j in [1:4:2, 0] {
+                await send(a, hop1)
+            }
+            compute i32 i, i32 j in [0:4:2, 0] {
+                await foreach i32 k, f32 x in [0:K], receive(hop1) {
+                    a[k] = a[k] + x
+                }
+            }
         }
-      }
 
+        phase {
+            dataflow i32 i, i32 j in [0:4, 0] {
+                stream<f32> hop2 = relative_stream(-2, 0) {
+                    hops = [(-1, 0), (-1, 0)],
+                    channel = 1
+                }
+            }
+            compute i32 i, i32 j in [2, 0] {
+                await send(a, hop2)
+            }
+            compute i32 i, i32 j in [0, 0] {
+                await foreach i32 k, f32 x in [0:K], receive(hop2) {
+                    a[k] = a[k] + x
+                }
+            }
+        }
+
+        phase {
+            compute i32 i, i32 j in [0:4, 0] { await send(a, out[i]) }
+        }
     }
     ```
-    
-    The routing graphs for this example contains 4 nodes, one for each PE.
-    In the routing graph for the first phase,
-    there are two edges from PE (1, 0) to PE (0, 0) and PE (3, 0) to PE (2, 0).
-    In the second phase,
-    There is a single edge from PE (2, 0) to PE (0, 0).
 
 ## Undefined Behavior
 
-Next, we describe the condition under which the routing behavior is undefined:
+One transfer *empties before* another if the first receive completes before the
+second send begins. This is an instance of [strict happens-before](#strict-happens-before-relation).
 
 !!! abstract "Definition: Empties-Before of Stream Edges"
     We say that a stream edge $(S_1, (i_1, j_1), S_2, (i_2, j_2))$
@@ -145,53 +152,106 @@ Next, we describe the condition under which the routing behavior is undefined:
     and write $(S_1, (i_1, j_1), S_2, (i_2, j_2)) \mapsto (S_3, (i_3, j_3), S_4, (i_4, j_4))$
     if $S_2, (i_2, j_2) \longmapsto S_3, (i_3, j_3)$.
 
-!!! danger "Error: Concurrent Channel Use"
-    If two paths $P_1$ and $P_2$ in the routing graph use the same channel, share a PE, and
-    their corresponding stream edges are not ordered by empties-before, then the behavior is undefined.
-    *This raises a compile error whenever the missing ordering can be established statically.*
+!!! danger "Undefined behavior: Concurrent channel use"
+    If two point-to-point streams use the same channel and their paths share a PE,
+    one stream edge must empty before the other. Otherwise, the behavior is undefined.
+    The programmer must establish this order. Successful compilation does not guarantee it.
 
+## Channel Reuse
 
-This is because the two messages may interfere with each other
-and the order in which they are processed may become nondeterministic.
-Recall that sending onto the same stream [must be synchronized using completions
-to avoid data races](../spatial#streaming-data-with-send). Hence, sending through the same stream multiple times
-in the same phases is ok as long as the sends (and receives) are correctly synchronized.
+A stream's *epoch* on a PE runs from its first local use until its explicit or
+implicit [close](spatial.md#closing-streams-with-close). A channel can have only
+one route configuration on that PE during an epoch.
 
-The constructive way to establish the ordering between two streams that share a channel is to
-[close](../spatial#closing-streams-with-close) the earlier one. Closing a stream ends its *epoch*:
-on every PE of the path, the channel is released and may be taken over by the next stream.
+When reusing a channel for a different stream, consider every PE shared by the
+two paths, including senders, receivers and intermediate routers.
 
-!!! abstract "Definition: Channel Epoch"
-    An *epoch* of a channel $C$ at PE $(i, j)$ is a maximal interval during which a single stream
-    that uses $C$ occupies $(i, j)$. It begins at the first use of that stream and ends at its
-    `close` (which, for a [bounded](../spatial#streams) stream, is implicit after its `BOUND`
-    elements have been transferred, and, for any stream, is implicit at the end of its phase).
+1. **End the local use.** On each shared PE, the first stream's epoch must end
+   before the second stream takes over the channel.
+2. **Order the transfers.** In every permitted execution, the first receiver must
+   finish consuming the last value before the second sender starts sending.
+   This requirement also applies when the streams belong to different phases.
 
-!!! abstract "Lemma: Sufficient Condition for Channel Reuse"
-    Let $F_1$ and $F_2$ be two streams that use the same channel $C$, and let $(i, j)$ be a PE
-    shared by their paths. Let $S_c$ be the `close` of $F_1$ at $(i, j)$ and $S_u$ the first use of
-    $F_2$ at $(i, j)$. If $S_c, (i, j) \longmapsto S_u, (i, j)$ for every shared PE $(i, j)$,
-    then the stream edges of $F_1$ empty-before those of $F_2$ and the reuse of $C$ is well-defined.
+The dependency can be local, as when the first receiver is the next sender.
+It can also pass through other PEs. If the transfers are independent, use
+separate channels so that neither has to wait for the other.
 
-Note that a phase boundary satisfies the condition of the lemma at every PE, which is why streams
-in different phases may share a channel without an explicit `close`.
+??? example "Example: Forwarding an array on one channel"
+    PE 0 sends an array to PE 1, which forwards it to PE 2. Both paths use
+    channel 0. PE 1 is the only shared PE. Its `await receive(a, first)` finishes
+    before it closes `first` and sends on `second`. That local sequence establishes
+    both conditions without a return message.
 
-Within a single epoch, a stream may not be used in two different route configurations at the same
-PE. In particular, a PE that both receives from and sends on the same channel must close the
-channel in between, since the two uses require incompatible router configurations.
+    ```rust
+    kernel @forward<K>(stream<f32, K>[1, 1] readonly inp,
+                       stream<f32, K>[1, 1] writeonly out) {
+        place i16 i, i16 j in [0:3, 0] { f32[K] a }
+        dataflow i16 i, i16 j in [0:3, 0] {
+            stream<f32> first = relative_stream(1, 0) { hops = auto, channel = 0 }
+            stream<f32, K> second = relative_stream(1, 0) { hops = auto, channel = 0 }
+        }
+        compute i16 i, i16 j in [0, 0] {
+            await receive(a, inp)
+            await send(a, first)
+            await first.close()
+        }
+        compute i16 i, i16 j in [1, 0] {
+            await receive(a, first)
+            await first.close()
+            await send(a, second)
+        }
+        compute i16 i, i16 j in [2, 0] {
+            await receive(a, second)
+            await send(a, out)
+        }
+    }
+    ```
 
-Keep in mind that PEs transition between phases asynchronously,
-that is, a PE may advance to the next phase before another PE has completed the current phase.
-We exploit here implicitly that routers back-pressure when
-they receive data from a channel on which they are not configured
-to receive. 
+??? example "Example: Sending to two neighbors on separate channels"
+    Here the origin sends the same array to two neighbors. The east and south
+    paths share the sender, so the example uses channel 0 for `east` and channel 1
+    for `south`. The receivers can finish in either order.
 
-!!! note "Note: Correctness Conditions"
-    The correctness conditions are tailored to the case
-    where all streams are point-to-point paths.
-    If multicasting is used, the correctness conditions must be adapted accordingly, 
-    especially when considering multiple phases.
+    ```rust
+    kernel @reuse<K>(stream<f32, K>[1, 1] readonly inp,
+                     stream<f32, K>[1, 1] writeonly right,
+                     stream<f32, K>[1, 1] writeonly below) {
+        place i16 i, i16 j in [0:2, 0:2] { f32[K] a }
+        dataflow i16 i, i16 j in [0:2, 0:2] {
+            stream<f32> east = relative_stream(1, 0) { hops = auto, channel = 0 }
+            stream<f32, K> south = relative_stream(0, 1) { hops = auto, channel = 1 }
+        }
+        compute i16 i, i16 j in [0, 0] {
+            await receive(a, inp)
+            await send(a, east)
+            await east.close()
+            await send(a, south)
+        }
+        compute i16 i, i16 j in [1, 0] {
+            await receive(a, east)
+            await east.close()
+            await send(a, right)
+        }
+        compute i16 i, i16 j in [0, 1] {
+            await receive(a, south)
+            await send(a, below)
+        }
+    }
+    ```
 
+    **What would go wrong with a single channel?** The origin could close `east`
+    and send south while the east neighbor was still waiting for data. Moving the
+    south send to the next phase would allow the same execution because each PE
+    advances through its phases independently.
+
+    To reuse channel 0, the east neighbor could acknowledge receipt on a separate
+    channel after consuming all `K` values. The origin must wait for that reply
+    before sending south. An early reply or an unrelated message cannot establish
+    this order.
+
+Repeated sends on the *same* stream follow the
+[stream synchronization rules](spatial.md#streaming-data-with-send).
+The point-to-point rule above does not cover multicast.
 
 ## Lowering to Cerebras WSE
 
