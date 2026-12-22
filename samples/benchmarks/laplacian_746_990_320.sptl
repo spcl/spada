@@ -317,597 +317,597 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [1:2:2 , 1:2:2] {
-    stream<f32> _stream_in_field#8 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
+  channel = 0
+}
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
+  hops = [(1, 0)], 
+  channel = 1
+}
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
+  hops = [(0, 1)], 
   channel = 4
 }
-    stream<f32> _stream_in_field#9 = relative_stream(1, 0) {
-  hops = [(1, 0)], 
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
+  hops = [(0, 1)], 
   channel = 5
 }
-    stream<f32> _stream_in_field#10 = relative_stream(0, 1) {
-  hops = [(0, 1)], 
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
+  hops = [(0, -1)], 
   channel = 6
 }
-    stream<f32> _stream_in_field#11 = relative_stream(0, 1) {
-  hops = [(0, 1)], 
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
+  hops = [(0, -1)], 
   channel = 7
 }
-    stream<f32> _stream_in_field#12 = relative_stream(0, -1) {
-  hops = [(0, -1)], 
-  channel = 8
-}
-    stream<f32> _stream_in_field#13 = relative_stream(0, -1) {
-  hops = [(0, -1)], 
-  channel = 9
-}
-    stream<f32> _stream_in_field#14 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 10
+  channel = 2
 }
-    stream<f32> _stream_in_field#15 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 11
+  channel = 3
 }
   }
   dataflow u16 i#13, u16 j#13 in [1:747:2 , 0:1:2] {
-    stream<f32> _stream_in_field#16 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 12
+  channel = 4
 }
-    stream<f32> _stream_in_field#17 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 13
+  channel = 5
 }
   }
   dataflow u16 i#13, u16 j#13 in [2:747:2 , 0:1:2] {
-    stream<f32> _stream_in_field#16 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 12
+  channel = 4
 }
-    stream<f32> _stream_in_field#17 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 13
+  channel = 5
 }
   }
   dataflow u16 i#14, u16 j#14 in [1:747:2 , 991:992:2] {
-    stream<f32> _stream_in_field#18 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 14
+  channel = 6
 }
-    stream<f32> _stream_in_field#19 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 15
+  channel = 7
 }
   }
   dataflow u16 i#14, u16 j#14 in [2:747:2 , 991:992:2] {
-    stream<f32> _stream_in_field#18 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 14
+  channel = 6
 }
-    stream<f32> _stream_in_field#19 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 15
+  channel = 7
 }
   }
   dataflow u16 i#15, u16 j#15 in [747:748:2 , 1:2:2] {
-    stream<f32> _stream_in_field#20 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 16
+  channel = 2
 }
-    stream<f32> _stream_in_field#21 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 17
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [1:2:2 , 990:991:2] {
-    stream<f32> _stream_in_field#22 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 18
+  channel = 0
 }
-    stream<f32> _stream_in_field#23 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 19
+  channel = 1
 }
-    stream<f32> _stream_in_field#24 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 20
+  channel = 4
 }
-    stream<f32> _stream_in_field#25 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 21
+  channel = 5
 }
-    stream<f32> _stream_in_field#26 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 22
+  channel = 6
 }
-    stream<f32> _stream_in_field#27 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 23
+  channel = 7
 }
-    stream<f32> _stream_in_field#28 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 24
+  channel = 2
 }
-    stream<f32> _stream_in_field#29 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 25
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [746:747:2 , 2:990:2] {
-    stream<f32> _stream_in_field#30 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 26
+  channel = 0
 }
-    stream<f32> _stream_in_field#31 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 27
+  channel = 1
 }
-    stream<f32> _stream_in_field#32 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 28
+  channel = 4
 }
-    stream<f32> _stream_in_field#33 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 29
+  channel = 5
 }
-    stream<f32> _stream_in_field#34 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 30
+  channel = 6
 }
-    stream<f32> _stream_in_field#35 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 31
+  channel = 7
 }
-    stream<f32> _stream_in_field#36 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 32
+  channel = 2
 }
-    stream<f32> _stream_in_field#37 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 33
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [746:747:2 , 3:990:2] {
-    stream<f32> _stream_in_field#30 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 26
+  channel = 0
 }
-    stream<f32> _stream_in_field#31 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 27
+  channel = 1
 }
-    stream<f32> _stream_in_field#32 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 28
+  channel = 4
 }
-    stream<f32> _stream_in_field#33 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 29
+  channel = 5
 }
-    stream<f32> _stream_in_field#34 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 30
+  channel = 6
 }
-    stream<f32> _stream_in_field#35 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 31
+  channel = 7
 }
-    stream<f32> _stream_in_field#36 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 32
+  channel = 2
 }
-    stream<f32> _stream_in_field#37 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 33
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [2:746:2 , 1:2:2] {
-    stream<f32> _stream_in_field#38 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 34
+  channel = 0
 }
-    stream<f32> _stream_in_field#39 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 35
+  channel = 1
 }
-    stream<f32> _stream_in_field#40 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 36
+  channel = 4
 }
-    stream<f32> _stream_in_field#41 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 37
+  channel = 5
 }
-    stream<f32> _stream_in_field#42 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 38
+  channel = 6
 }
-    stream<f32> _stream_in_field#43 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 39
+  channel = 7
 }
-    stream<f32> _stream_in_field#44 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 40
+  channel = 2
 }
-    stream<f32> _stream_in_field#45 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 41
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [3:746:2 , 1:2:2] {
-    stream<f32> _stream_in_field#38 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 34
+  channel = 0
 }
-    stream<f32> _stream_in_field#39 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 35
+  channel = 1
 }
-    stream<f32> _stream_in_field#40 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 36
+  channel = 4
 }
-    stream<f32> _stream_in_field#41 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 37
+  channel = 5
 }
-    stream<f32> _stream_in_field#42 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 38
+  channel = 6
 }
-    stream<f32> _stream_in_field#43 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 39
+  channel = 7
 }
-    stream<f32> _stream_in_field#44 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 40
+  channel = 2
 }
-    stream<f32> _stream_in_field#45 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 41
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [746:747:2 , 1:2:2] {
-    stream<f32> _stream_in_field#46 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 42
+  channel = 0
 }
-    stream<f32> _stream_in_field#47 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 43
+  channel = 1
 }
-    stream<f32> _stream_in_field#48 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 44
+  channel = 4
 }
-    stream<f32> _stream_in_field#49 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 45
+  channel = 5
 }
-    stream<f32> _stream_in_field#50 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 46
+  channel = 6
 }
-    stream<f32> _stream_in_field#51 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 47
+  channel = 7
 }
-    stream<f32> _stream_in_field#52 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 48
+  channel = 2
 }
-    stream<f32> _stream_in_field#53 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 49
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [746:747:2 , 990:991:2] {
-    stream<f32> _stream_in_field#54 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 50
+  channel = 0
 }
-    stream<f32> _stream_in_field#55 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 51
+  channel = 1
 }
-    stream<f32> _stream_in_field#56 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 52
+  channel = 4
 }
-    stream<f32> _stream_in_field#57 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 53
+  channel = 5
 }
-    stream<f32> _stream_in_field#58 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 54
+  channel = 6
 }
-    stream<f32> _stream_in_field#59 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 55
+  channel = 7
 }
-    stream<f32> _stream_in_field#60 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 56
+  channel = 2
 }
-    stream<f32> _stream_in_field#61 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 57
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [2:746:2 , 990:991:2] {
-    stream<f32> _stream_in_field#62 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 58
+  channel = 0
 }
-    stream<f32> _stream_in_field#63 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 59
+  channel = 1
 }
-    stream<f32> _stream_in_field#64 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 60
+  channel = 4
 }
-    stream<f32> _stream_in_field#65 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 61
+  channel = 5
 }
-    stream<f32> _stream_in_field#66 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 62
+  channel = 6
 }
-    stream<f32> _stream_in_field#67 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 63
+  channel = 7
 }
-    stream<f32> _stream_in_field#68 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 64
+  channel = 2
 }
-    stream<f32> _stream_in_field#69 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 65
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [3:746:2 , 990:991:2] {
-    stream<f32> _stream_in_field#62 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 58
+  channel = 0
 }
-    stream<f32> _stream_in_field#63 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 59
+  channel = 1
 }
-    stream<f32> _stream_in_field#64 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 60
+  channel = 4
 }
-    stream<f32> _stream_in_field#65 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 61
+  channel = 5
 }
-    stream<f32> _stream_in_field#66 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 62
+  channel = 6
 }
-    stream<f32> _stream_in_field#67 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 63
+  channel = 7
 }
-    stream<f32> _stream_in_field#68 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 64
+  channel = 2
 }
-    stream<f32> _stream_in_field#69 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 65
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [2:746:2 , 2:990:2] {
-    stream<f32> _stream_in_field#70 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 66
+  channel = 0
 }
-    stream<f32> _stream_in_field#71 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 67
+  channel = 1
 }
-    stream<f32> _stream_in_field#72 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 68
+  channel = 4
 }
-    stream<f32> _stream_in_field#73 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 69
+  channel = 5
 }
-    stream<f32> _stream_in_field#74 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 70
+  channel = 6
 }
-    stream<f32> _stream_in_field#75 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 71
+  channel = 7
 }
-    stream<f32> _stream_in_field#76 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 72
+  channel = 2
 }
-    stream<f32> _stream_in_field#77 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 73
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [2:746:2 , 3:990:2] {
-    stream<f32> _stream_in_field#70 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 66
+  channel = 0
 }
-    stream<f32> _stream_in_field#71 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 67
+  channel = 1
 }
-    stream<f32> _stream_in_field#72 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 68
+  channel = 4
 }
-    stream<f32> _stream_in_field#73 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 69
+  channel = 5
 }
-    stream<f32> _stream_in_field#74 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 70
+  channel = 6
 }
-    stream<f32> _stream_in_field#75 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 71
+  channel = 7
 }
-    stream<f32> _stream_in_field#76 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 72
+  channel = 2
 }
-    stream<f32> _stream_in_field#77 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 73
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [3:746:2 , 2:990:2] {
-    stream<f32> _stream_in_field#70 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 66
+  channel = 0
 }
-    stream<f32> _stream_in_field#71 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 67
+  channel = 1
 }
-    stream<f32> _stream_in_field#72 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 68
+  channel = 4
 }
-    stream<f32> _stream_in_field#73 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 69
+  channel = 5
 }
-    stream<f32> _stream_in_field#74 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 70
+  channel = 6
 }
-    stream<f32> _stream_in_field#75 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 71
+  channel = 7
 }
-    stream<f32> _stream_in_field#76 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 72
+  channel = 2
 }
-    stream<f32> _stream_in_field#77 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 73
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [3:746:2 , 3:990:2] {
-    stream<f32> _stream_in_field#70 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 66
+  channel = 0
 }
-    stream<f32> _stream_in_field#71 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 67
+  channel = 1
 }
-    stream<f32> _stream_in_field#72 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 68
+  channel = 4
 }
-    stream<f32> _stream_in_field#73 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 69
+  channel = 5
 }
-    stream<f32> _stream_in_field#74 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 70
+  channel = 6
 }
-    stream<f32> _stream_in_field#75 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 71
+  channel = 7
 }
-    stream<f32> _stream_in_field#76 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 72
+  channel = 2
 }
-    stream<f32> _stream_in_field#77 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 73
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [1:2:2 , 2:990:2] {
-    stream<f32> _stream_in_field#78 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 74
+  channel = 0
 }
-    stream<f32> _stream_in_field#79 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 75
+  channel = 1
 }
-    stream<f32> _stream_in_field#80 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 76
+  channel = 4
 }
-    stream<f32> _stream_in_field#81 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 77
+  channel = 5
 }
-    stream<f32> _stream_in_field#82 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 78
+  channel = 6
 }
-    stream<f32> _stream_in_field#83 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 79
+  channel = 7
 }
-    stream<f32> _stream_in_field#84 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 80
+  channel = 2
 }
-    stream<f32> _stream_in_field#85 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 81
+  channel = 3
 }
   }
   dataflow u16 i#12, u16 j#12 in [1:2:2 , 3:990:2] {
-    stream<f32> _stream_in_field#78 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 74
+  channel = 0
 }
-    stream<f32> _stream_in_field#79 = relative_stream(1, 0) {
+    stream<f32> _stream_in_field#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 75
+  channel = 1
 }
-    stream<f32> _stream_in_field#80 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#8 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 76
+  channel = 4
 }
-    stream<f32> _stream_in_field#81 = relative_stream(0, 1) {
+    stream<f32> _stream_in_field#9 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 77
+  channel = 5
 }
-    stream<f32> _stream_in_field#82 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#10 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 78
+  channel = 6
 }
-    stream<f32> _stream_in_field#83 = relative_stream(0, -1) {
+    stream<f32> _stream_in_field#11 = relative_stream(0, -1) {
   hops = [(0, -1)], 
-  channel = 79
+  channel = 7
 }
-    stream<f32> _stream_in_field#84 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#6 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 80
+  channel = 2
 }
-    stream<f32> _stream_in_field#85 = relative_stream(-1, 0) {
+    stream<f32> _stream_in_field#7 = relative_stream(-1, 0) {
   hops = [(-1, 0)], 
-  channel = 81
+  channel = 3
 }
   }
   compute u16 i#8, u16 j#8 in [0:1:2 , 1:991:2] {
@@ -939,14 +939,14 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#6, u16 j#6 in [1:747:2 , 0:1:2] {
     await receive(in_field_0_0_0, _in_field[i#6, j#6])
     awaitall
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#16)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#8)
     await _send_comp#3
     awaitall
   }
   compute u16 i#6, u16 j#6 in [2:747:2 , 0:1:2] {
     await receive(in_field_0_0_0, _in_field[i#6, j#6])
     awaitall
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#16)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#8)
     await _send_comp#3
     awaitall
   }
@@ -957,14 +957,14 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#7, u16 j#7 in [1:747:2 , 991:992:2] {
     await receive(in_field_0_0_0, _in_field[i#7, j#7])
     awaitall
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#18)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#10)
     await _send_comp#2
     awaitall
   }
   compute u16 i#7, u16 j#7 in [2:747:2 , 991:992:2] {
     await receive(in_field_0_0_0, _in_field[i#7, j#7])
     awaitall
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#18)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#10)
     await _send_comp#2
     awaitall
   }
@@ -985,24 +985,24 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [1:2:2 , 1:2:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#15) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#7) {
       _temp_0_0_0#40[k] = x
     }
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#8) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#4) {
       _temp_0_0_0#41[k#1] = (_temp_0_0_0#40[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#9)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#5)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#13) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#11) {
       _temp_0_0_0#42[k#2] = (_temp_0_0_0#41[k#2] + x#2)
     }
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#10) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#8) {
       _temp_0_0_0#43[k#3] = (_temp_0_0_0#42[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#11)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#9)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1021,30 +1021,30 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#9, u16 j#9 in [747:748:2 , 1:2:2] {
     await receive(in_field_0_0_0, _in_field[i#9, j#9])
     awaitall
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#20)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#6)
     await _send_comp
     awaitall
   }
   compute u16 i#5, u16 j#5 in [1:2:2 , 990:991:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#29) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#7) {
       _temp_0_0_0#65[k] = x
     }
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#22) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#4) {
       _temp_0_0_0#66[k#1] = (_temp_0_0_0#65[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#23)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#5)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#26) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#10) {
       _temp_0_0_0#67[k#2] = (_temp_0_0_0#66[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#27)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#11)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#25) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#9) {
       _temp_0_0_0#68[k#3] = (_temp_0_0_0#67[k#3] + x#3)
     }
     await _recv_comp#3
@@ -1064,26 +1064,26 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [746:747:2 , 2:990:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#36) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#6) {
       _temp_0_0_0#60[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#37)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#7)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#31) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#5) {
       _temp_0_0_0#61[k#1] = (_temp_0_0_0#60[k#1] + x#1)
     }
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#34) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#10) {
       _temp_0_0_0#62[k#2] = (_temp_0_0_0#61[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#35)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#11)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#33) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#9) {
       _temp_0_0_0#63[k#3] = (_temp_0_0_0#62[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#32)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#8)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1102,26 +1102,26 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [746:747:2 , 3:990:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#36) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#6) {
       _temp_0_0_0#60[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#37)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#7)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#31) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#5) {
       _temp_0_0_0#61[k#1] = (_temp_0_0_0#60[k#1] + x#1)
     }
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#35) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#11) {
       _temp_0_0_0#62[k#2] = (_temp_0_0_0#61[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#34)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#10)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#32) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#8) {
       _temp_0_0_0#63[k#3] = (_temp_0_0_0#62[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#33)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#9)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1140,26 +1140,26 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [2:746:2 , 1:2:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#44) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#6) {
       _temp_0_0_0#55[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#45)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#7)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#39) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#5) {
       _temp_0_0_0#56[k#1] = (_temp_0_0_0#55[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#38)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#4)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#43) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#11) {
       _temp_0_0_0#57[k#2] = (_temp_0_0_0#56[k#2] + x#2)
     }
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#40) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#8) {
       _temp_0_0_0#58[k#3] = (_temp_0_0_0#57[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#41)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#9)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1178,26 +1178,26 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [3:746:2 , 1:2:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#45) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#7) {
       _temp_0_0_0#55[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#44)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#6)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#38) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#4) {
       _temp_0_0_0#56[k#1] = (_temp_0_0_0#55[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#39)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#5)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#43) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#11) {
       _temp_0_0_0#57[k#2] = (_temp_0_0_0#56[k#2] + x#2)
     }
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#40) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#8) {
       _temp_0_0_0#58[k#3] = (_temp_0_0_0#57[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#41)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#9)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1216,24 +1216,24 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [746:747:2 , 1:2:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#52) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#6) {
       _temp_0_0_0#50[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#53)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#7)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#47) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#5) {
       _temp_0_0_0#51[k#1] = (_temp_0_0_0#50[k#1] + x#1)
     }
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#51) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#11) {
       _temp_0_0_0#52[k#2] = (_temp_0_0_0#51[k#2] + x#2)
     }
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#48) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#8) {
       _temp_0_0_0#53[k#3] = (_temp_0_0_0#52[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#49)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#9)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1252,23 +1252,23 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [746:747:2 , 990:991:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#60) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#6) {
       _temp_0_0_0#85[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#61)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#7)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#55) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#5) {
       _temp_0_0_0#86[k#1] = (_temp_0_0_0#85[k#1] + x#1)
     }
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#58) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#10) {
       _temp_0_0_0#87[k#2] = (_temp_0_0_0#86[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#59)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#11)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#57) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#9) {
       _temp_0_0_0#88[k#3] = (_temp_0_0_0#87[k#3] + x#3)
     }
     await _recv_comp#3
@@ -1288,25 +1288,25 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [2:746:2 , 990:991:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#68) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#6) {
       _temp_0_0_0#80[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#69)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#7)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#63) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#5) {
       _temp_0_0_0#81[k#1] = (_temp_0_0_0#80[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#62)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#4)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#66) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#10) {
       _temp_0_0_0#82[k#2] = (_temp_0_0_0#81[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#67)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#11)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#65) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#9) {
       _temp_0_0_0#83[k#3] = (_temp_0_0_0#82[k#3] + x#3)
     }
     await _recv_comp#3
@@ -1326,25 +1326,25 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [3:746:2 , 990:991:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#69) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#7) {
       _temp_0_0_0#80[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#68)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#6)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#62) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#4) {
       _temp_0_0_0#81[k#1] = (_temp_0_0_0#80[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#63)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#5)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#66) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#10) {
       _temp_0_0_0#82[k#2] = (_temp_0_0_0#81[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#67)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#11)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#65) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#9) {
       _temp_0_0_0#83[k#3] = (_temp_0_0_0#82[k#3] + x#3)
     }
     await _recv_comp#3
@@ -1364,28 +1364,28 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [2:746:2 , 2:990:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#76) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#6) {
       _temp_0_0_0#75[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#77)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#7)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#71) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#5) {
       _temp_0_0_0#76[k#1] = (_temp_0_0_0#75[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#70)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#4)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#74) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#10) {
       _temp_0_0_0#77[k#2] = (_temp_0_0_0#76[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#75)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#11)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#73) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#9) {
       _temp_0_0_0#78[k#3] = (_temp_0_0_0#77[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#72)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#8)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1404,28 +1404,28 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [2:746:2 , 3:990:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#76) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#6) {
       _temp_0_0_0#75[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#77)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#7)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#71) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#5) {
       _temp_0_0_0#76[k#1] = (_temp_0_0_0#75[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#70)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#4)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#75) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#11) {
       _temp_0_0_0#77[k#2] = (_temp_0_0_0#76[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#74)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#10)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#72) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#8) {
       _temp_0_0_0#78[k#3] = (_temp_0_0_0#77[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#73)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#9)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1444,28 +1444,28 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [3:746:2 , 2:990:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#77) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#7) {
       _temp_0_0_0#75[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#76)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#6)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#70) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#4) {
       _temp_0_0_0#76[k#1] = (_temp_0_0_0#75[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#71)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#5)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#74) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#10) {
       _temp_0_0_0#77[k#2] = (_temp_0_0_0#76[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#75)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#11)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#73) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#9) {
       _temp_0_0_0#78[k#3] = (_temp_0_0_0#77[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#72)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#8)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1484,28 +1484,28 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [3:746:2 , 3:990:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#77) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#7) {
       _temp_0_0_0#75[k] = x
     }
-    completion _send_comp = send(in_field_0_0_0, _stream_in_field#76)
+    completion _send_comp = send(in_field_0_0_0, _stream_in_field#6)
     await _send_comp
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#70) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#4) {
       _temp_0_0_0#76[k#1] = (_temp_0_0_0#75[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#71)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#5)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#75) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#11) {
       _temp_0_0_0#77[k#2] = (_temp_0_0_0#76[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#74)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#10)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#72) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#8) {
       _temp_0_0_0#78[k#3] = (_temp_0_0_0#77[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#73)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#9)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1524,26 +1524,26 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [1:2:2 , 2:990:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#85) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#7) {
       _temp_0_0_0#70[k] = x
     }
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#78) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#4) {
       _temp_0_0_0#71[k#1] = (_temp_0_0_0#70[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#79)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#5)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#82) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#10) {
       _temp_0_0_0#72[k#2] = (_temp_0_0_0#71[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#83)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#11)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#81) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#9) {
       _temp_0_0_0#73[k#3] = (_temp_0_0_0#72[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#80)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#8)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
@@ -1562,26 +1562,26 @@ kernel @laplacian<>(stream<f32, 320>[748, 992] readonly _in_field, stream<f32, 3
   compute u16 i#5, u16 j#5 in [1:2:2 , 3:990:2] {
     await receive(in_field_0_0_0, _in_field[i#5, j#5])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#85) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_in_field#7) {
       _temp_0_0_0#70[k] = x
     }
     await _recv_comp
-    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#78) {
+    completion _recv_comp#1 = foreach i32 k#1, f32 x#1 in [0:320:1], receive(_stream_in_field#4) {
       _temp_0_0_0#71[k#1] = (_temp_0_0_0#70[k#1] + x#1)
     }
-    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#79)
+    completion _send_comp#1 = send(in_field_0_0_0, _stream_in_field#5)
     await _send_comp#1
     await _recv_comp#1
-    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#83) {
+    completion _recv_comp#2 = foreach i32 k#2, f32 x#2 in [0:320:1], receive(_stream_in_field#11) {
       _temp_0_0_0#72[k#2] = (_temp_0_0_0#71[k#2] + x#2)
     }
-    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#82)
+    completion _send_comp#2 = send(in_field_0_0_0, _stream_in_field#10)
     await _send_comp#2
     await _recv_comp#2
-    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#80) {
+    completion _recv_comp#3 = foreach i32 k#3, f32 x#3 in [0:320:1], receive(_stream_in_field#8) {
       _temp_0_0_0#73[k#3] = (_temp_0_0_0#72[k#3] + x#3)
     }
-    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#81)
+    completion _send_comp#3 = send(in_field_0_0_0, _stream_in_field#9)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#4 in [0:320:1] {
