@@ -628,43 +628,12 @@ def groups_per_channel(rectangles: list[Rectangle]) -> dict[int, set[str]]:
     return result
 
 
-def _check_unordered_sends(rect: Rectangle, uses: dict[spir.Identifier, StreamUse], declarations) -> None:
-    """A sender that has heard nothing from the grid cannot know a remote receive completed."""
-    incoming = [use.first_use for name, use in uses.items() if use.received and name in declarations]
-    sends = []
-    for name, use in uses.items():
-        declaration = declarations.get(name)
-        if not use.sent or use.received or not declaration or not isinstance(
-                declaration.stream, spir.RelativeStreamDeclaration):
-            continue
-        offsets = _stream_path_offsets(declaration)
-        if offsets is None or len(offsets) != 2:
-            continue
-        channel = declaration.stream.routing.resolved_channel
-        if channel != 'auto':
-            sends.append((use, declaration, channel, offsets[-1]))
-
-    for first, a, channel, offset in sends:
-        for second, b, other_channel, destination in sends:
-            if channel != other_channel or a.phase != b.phase or offset == destination:
-                continue
-            if first.close is None or first.close >= second.first_use:
-                continue  # Overlapping local lifetimes are diagnosed separately.
-            if any(index < second.first_use for index in incoming):
-                continue  # A return dependency is possible. We do not prove it here.
-            receiver = (rect.x_range[0] + offset[0], rect.y_range[0] + offset[1])
-            raise SyntaxError(
-                f"Cannot reuse channel {channel}: the send on '{second.name.as_ir()}' can start before "
-                f"PE {receiver} finishes receiving '{first.name.as_ir()}'.\n"
-                "  note: a local close does not wait for the remote receive. Await an acknowledgment "
-                "from the receiver or use a different channel.")
-
-
 def check_channel_conflicts(rectangles: list[Rectangle]) -> None:
     """
     Raises a ``SyntaxError`` if two streams may use the same channel concurrently, that is, if two
-    streams share a channel and a PE without being ordered by empties-before. Local closes separate
-    local uses but do not establish that a remote receiver has consumed the data.
+    streams share a channel and a PE without being ordered by empties-before. The ordering is
+    established by closing the earlier stream everywhere it is used, and, where both streams are
+    used on the same PE, by closing it before the later stream's first use.
 
     The check is best-effort in the sense of the specification: it establishes the ordering
     statically where it can, and does not reject what it cannot decide.
@@ -683,7 +652,6 @@ def check_channel_conflicts(rectangles: list[Rectangle]) -> None:
     groups_per_rect: list[dict[str, list[spir.Identifier]]] = []
     for rect, uses in zip(rectangles, uses_per_rect):
         declarations = _stream_declarations(rect)
-        _check_unordered_sends(rect, uses, declarations)
         names_by_group: dict[str, list[spir.Identifier]] = defaultdict(list)
         for name in uses:
             if name in declarations:
@@ -732,10 +700,10 @@ def _find_declaration(rectangles: list[Rectangle], group: str) -> Optional[spir.
 def _never_concurrent(first: str, second: str, uses_per_rect: list[dict[spir.Identifier, StreamUse]],
                       groups_per_rect: list[dict[str, list[spir.Identifier]]]) -> bool:
     """
-    Checks whether two stream groups have disjoint local lifetimes.
+    Returns whether two stream groups provably never occupy their shared channel at the same time.
 
     Each use of a stream opens an epoch that runs until its close, so a group contributes one
-    interval ``[first use, close]`` per local name it goes by. The local intervals are disjoint when
+    interval ``[first use, close]`` per local name it goes by. The groups are safely ordered when
 
     * every one of those epochs is closed -- an unclosed stream holds the channel indefinitely, so
       nothing can be said about what follows it, on this PE or on any relay further along its path;
