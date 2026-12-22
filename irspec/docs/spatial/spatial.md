@@ -842,7 +842,7 @@ stream's local *epoch*, the interval that began with its first use on this PE.
 At the sender, `await send(a, s)` lets the program overwrite `a` safely.
 A subsequent `await s.close()` ends the sender's use of `s`. Neither operation
 waits for the receiver to consume the data. Before reusing the channel on an
-overlapping path, follow the [channel reuse rules and examples](routing.md#channel-reuse).
+overlapping path, follow the [channel reuse rules](routing.md#channel-reuse).
 
 !!! danger "Error: Use After Close"
     Using a stream after it has been closed on the same PE (with `send`, `receive`, `foreach`, or
@@ -852,8 +852,8 @@ overlapping path, follow the [channel reuse rules and examples](routing.md#chann
 
 !!! danger "Error: Unclosed Stream"
     Every PE that sends on or receives from a stream must close it, explicitly or
-    implicitly. Each PE does so independently. The compiler reports missing closes
-    where it can detect them.
+    implicitly. Each PE does so independently. The compiler may report missing
+    closes where it can detect them.
 
 A [bounded stream](#streams) closes implicitly on each PE when that PE has
 transferred `BOUND` elements. An explicit close on a bounded stream is redundant
