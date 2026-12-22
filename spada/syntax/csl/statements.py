@@ -202,7 +202,10 @@ def emit_expression(expr: spir.Expression,
         if val.dtype == spir.ScalarType.UNKNOWN:  # Type is not given, need to perform light type inference
             # TODO(later): Move to separate constant type inference pass
             if other is not None:
-                other_dtype = dtypes.get(other.value, None) if isinstance(other.value, spir.Identifier) else None
+                operand = other.value
+                if isinstance(operand, spir.ArraySlice):
+                    operand = operand.array
+                other_dtype = dtypes.get(operand) if isinstance(operand, spir.Identifier) else None
                 if other_dtype is not None:
                     while not isinstance(other_dtype, spir.ScalarType):
                         other_dtype = other_dtype.element_type
