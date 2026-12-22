@@ -102,31 +102,20 @@ def generate_program(input_file: str, output_folder: str, param: list[str] = (),
     kernel = passes.constexpr_propagation(kernel)
 
     # Argument checks
-    using_memcpy_mode = None
+    using_memcpy_mode = False
     argnames = []
     for arg in kernel.arguments:
         argnames.append(arg.identifier.name)
-        # Change all shapes to be lists of integers
-        if isinstance(arg.dtype, spa.ArrayType):
-            arg.dtype.shape = [dim.eval() if isinstance(dim, spa.Expression) else int(dim) for dim in arg.dtype.shape]
-        # Check if the argument is a stream and has a memcpy mode
-        if isinstance(arg.dtype, spa.ArrayType) and isinstance(arg.dtype.base_type, spa.StreamType):
-            if arg.dtype.base_type.buffer_size is not None:
-                if using_memcpy_mode is None:
-                    using_memcpy_mode = True
-                elif not using_memcpy_mode:
-                    raise ValueError("Kernel has both memcpy and non-memcpy stream arguments. "
-                                     "Please ensure all stream arguments are either memcpy or non-memcpy.")
-            else:
-                if using_memcpy_mode is None:
-                    using_memcpy_mode = False
-                elif using_memcpy_mode:
-                    raise ValueError("Kernel has both memcpy and non-memcpy stream arguments. "
-                                     "Please ensure all stream arguments are either memcpy or non-memcpy.")
-
-    if using_memcpy_mode is None:
-        # If no stream arguments are present, default to non-memcpy mode
-        using_memcpy_mode = False
+        dtype = arg.dtype
+        if isinstance(dtype, spa.ArrayType):
+            dtype.shape = [dim.eval() if isinstance(dim, spa.Expression) else int(dim) for dim in dtype.shape]
+            dtype = dtype.base_type
+        if isinstance(dtype, spa.StreamType):
+            if dtype.buffer_size is None:
+                raise click.ClickException(
+                    f"Host stream '{arg.identifier.as_ir()}' requires an explicit transfer bound. "
+                    "Use stream<element_type, count> for kernel stream arguments.")
+            using_memcpy_mode = True
 
     if disable_map:
         from spada.syntax.csl import statements
