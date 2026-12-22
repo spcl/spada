@@ -157,9 +157,8 @@ Recall that sending onto the same stream [must be synchronized using completions
 to avoid data races](../spatial#streaming-data-with-send). Hence, sending through the same stream multiple times
 in the same phases is ok as long as the sends (and receives) are correctly synchronized.
 
-The constructive way to establish the ordering between two streams that share a channel is to
-[close](../spatial#closing-streams-with-close) the earlier one. Closing a stream ends its *epoch*:
-on every PE of the path, the channel is released and may be taken over by the next stream.
+A [close](../spatial#closing-streams-with-close) ends the local use of a stream.
+Closing at the sender does not wait for the receiver to consume the last value.
 
 !!! abstract "Definition: Channel Epoch"
     An *epoch* of a channel $C$ at PE $(i, j)$ is a maximal interval during which a single stream
@@ -167,14 +166,15 @@ on every PE of the path, the channel is released and may be taken over by the ne
     `close` (which, for a [bounded](../spatial#streams) stream, is implicit after its `BOUND`
     elements have been transferred, and, for any stream, is implicit at the end of its phase).
 
-!!! abstract "Lemma: Sufficient Condition for Channel Reuse"
-    Let $F_1$ and $F_2$ be two streams that use the same channel $C$, and let $(i, j)$ be a PE
-    shared by their paths. Let $S_c$ be the `close` of $F_1$ at $(i, j)$ and $S_u$ the first use of
-    $F_2$ at $(i, j)$. If $S_c, (i, j) \longmapsto S_u, (i, j)$ for every shared PE $(i, j)$,
-    then the stream edges of $F_1$ empty-before those of $F_2$ and the reuse of $C$ is well-defined.
+!!! abstract "Sufficient Condition for Channel Reuse"
+    End the first stream's epoch before the second stream's first use on every shared PE.
+    Also ensure that the first stream's last receive completes before the second stream's
+    first send. A phase boundary can close a local epoch, but PEs advance independently.
 
-Note that a phase boundary satisfies the condition of the lemma at every PE, which is why streams
-in different phases may share a channel without an explicit `close`.
+For example, suppose a PE sends east and then south on the same channel. The east neighbor
+can send an acknowledgment on a separate channel after receiving the last value. If the
+origin waits for that acknowledgment before sending south, the east receive must already
+have completed. Closing the east stream independently at both ends provides no such guarantee.
 
 Within a single epoch, a stream may not be used in two different route configurations at the same
 PE. In particular, a PE that both receives from and sends on the same channel must close the
