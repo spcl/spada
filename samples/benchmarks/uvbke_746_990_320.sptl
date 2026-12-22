@@ -238,385 +238,385 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
 }
   }
   dataflow u16 i#9, u16 j#9 in [0:1:2 , 1:990:2] {
-    stream<f32> _stream_arg1#6 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 4
+  channel = 0
 }
-    stream<f32> _stream_arg1#7 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 5
+  channel = 1
 }
-    stream<f32> _stream_arg1#8 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 6
+  channel = 2
 }
-    stream<f32> _stream_arg1#9 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 7
+  channel = 3
 }
   }
   dataflow u16 i#9, u16 j#9 in [0:1:2 , 2:990:2] {
-    stream<f32> _stream_arg1#6 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 4
+  channel = 0
 }
-    stream<f32> _stream_arg1#7 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 5
+  channel = 1
 }
-    stream<f32> _stream_arg1#8 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 6
+  channel = 2
 }
-    stream<f32> _stream_arg1#9 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 7
+  channel = 3
 }
   }
   dataflow u16 i#10, u16 j#10 in [1:746:2 , 990:991:2] {
-    stream<f32> _stream_arg1#10 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 8
+  channel = 0
 }
-    stream<f32> _stream_arg1#11 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 9
+  channel = 1
 }
     stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 10
+  channel = 4
 }
     stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 11
+  channel = 5
 }
     stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 12
+  channel = 6
 }
     stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 13
+  channel = 7
 }
-    stream<f32> _stream_arg1#12 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 14
+  channel = 2
 }
-    stream<f32> _stream_arg1#13 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 15
+  channel = 3
 }
   }
   dataflow u16 i#10, u16 j#10 in [2:746:2 , 990:991:2] {
-    stream<f32> _stream_arg1#10 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 8
+  channel = 0
 }
-    stream<f32> _stream_arg1#11 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 9
+  channel = 1
 }
     stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 10
+  channel = 4
 }
     stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 11
+  channel = 5
 }
     stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 12
+  channel = 6
 }
     stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 13
+  channel = 7
 }
-    stream<f32> _stream_arg1#12 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 14
+  channel = 2
 }
-    stream<f32> _stream_arg1#13 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 15
+  channel = 3
 }
   }
   dataflow u16 i#10, u16 j#10 in [746:747:2 , 990:991:2] {
-    stream<f32> _stream_arg1#14 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 16
+  channel = 0
 }
-    stream<f32> _stream_arg1#15 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 17
+  channel = 1
 }
-    stream<f32> _stream_arg0#6 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 18
+  channel = 4
 }
-    stream<f32> _stream_arg0#7 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 19
+  channel = 5
 }
-    stream<f32> _stream_arg0#8 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 20
+  channel = 6
 }
-    stream<f32> _stream_arg0#9 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 21
+  channel = 7
 }
-    stream<f32> _stream_arg1#16 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 22
+  channel = 2
 }
-    stream<f32> _stream_arg1#17 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 23
+  channel = 3
 }
   }
   dataflow u16 i#10, u16 j#10 in [1:746:2 , 1:990:2] {
-    stream<f32> _stream_arg1#18 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 24
+  channel = 0
 }
-    stream<f32> _stream_arg1#19 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 25
+  channel = 1
 }
-    stream<f32> _stream_arg0#10 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 26
+  channel = 4
 }
-    stream<f32> _stream_arg0#11 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 27
+  channel = 5
 }
-    stream<f32> _stream_arg0#12 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 28
+  channel = 6
 }
-    stream<f32> _stream_arg0#13 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 29
+  channel = 7
 }
-    stream<f32> _stream_arg1#20 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 30
+  channel = 2
 }
-    stream<f32> _stream_arg1#21 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 31
+  channel = 3
 }
   }
   dataflow u16 i#10, u16 j#10 in [1:746:2 , 2:990:2] {
-    stream<f32> _stream_arg1#18 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 24
+  channel = 0
 }
-    stream<f32> _stream_arg1#19 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 25
+  channel = 1
 }
-    stream<f32> _stream_arg0#10 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 26
+  channel = 4
 }
-    stream<f32> _stream_arg0#11 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 27
+  channel = 5
 }
-    stream<f32> _stream_arg0#12 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 28
+  channel = 6
 }
-    stream<f32> _stream_arg0#13 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 29
+  channel = 7
 }
-    stream<f32> _stream_arg1#20 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 30
+  channel = 2
 }
-    stream<f32> _stream_arg1#21 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 31
+  channel = 3
 }
   }
   dataflow u16 i#10, u16 j#10 in [2:746:2 , 1:990:2] {
-    stream<f32> _stream_arg1#18 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 24
+  channel = 0
 }
-    stream<f32> _stream_arg1#19 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 25
+  channel = 1
 }
-    stream<f32> _stream_arg0#10 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 26
+  channel = 4
 }
-    stream<f32> _stream_arg0#11 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 27
+  channel = 5
 }
-    stream<f32> _stream_arg0#12 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 28
+  channel = 6
 }
-    stream<f32> _stream_arg0#13 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 29
+  channel = 7
 }
-    stream<f32> _stream_arg1#20 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 30
+  channel = 2
 }
-    stream<f32> _stream_arg1#21 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 31
+  channel = 3
 }
   }
   dataflow u16 i#10, u16 j#10 in [2:746:2 , 2:990:2] {
-    stream<f32> _stream_arg1#18 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 24
+  channel = 0
 }
-    stream<f32> _stream_arg1#19 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 25
+  channel = 1
 }
-    stream<f32> _stream_arg0#10 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 26
+  channel = 4
 }
-    stream<f32> _stream_arg0#11 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 27
+  channel = 5
 }
-    stream<f32> _stream_arg0#12 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 28
+  channel = 6
 }
-    stream<f32> _stream_arg0#13 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 29
+  channel = 7
 }
-    stream<f32> _stream_arg1#20 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 30
+  channel = 2
 }
-    stream<f32> _stream_arg1#21 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 31
+  channel = 3
 }
   }
   dataflow u16 i#10, u16 j#10 in [746:747:2 , 1:990:2] {
-    stream<f32> _stream_arg1#22 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 32
+  channel = 0
 }
-    stream<f32> _stream_arg1#23 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 33
+  channel = 1
 }
-    stream<f32> _stream_arg0#14 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 34
+  channel = 4
 }
-    stream<f32> _stream_arg0#15 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 35
+  channel = 5
 }
-    stream<f32> _stream_arg0#16 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 36
+  channel = 6
 }
-    stream<f32> _stream_arg0#17 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 37
+  channel = 7
 }
-    stream<f32> _stream_arg1#24 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 38
+  channel = 2
 }
-    stream<f32> _stream_arg1#25 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 39
+  channel = 3
 }
   }
   dataflow u16 i#10, u16 j#10 in [746:747:2 , 2:990:2] {
-    stream<f32> _stream_arg1#22 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#2 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 32
+  channel = 0
 }
-    stream<f32> _stream_arg1#23 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#3 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 33
+  channel = 1
 }
-    stream<f32> _stream_arg0#14 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 34
+  channel = 4
 }
-    stream<f32> _stream_arg0#15 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 35
+  channel = 5
 }
-    stream<f32> _stream_arg0#16 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 36
+  channel = 6
 }
-    stream<f32> _stream_arg0#17 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 37
+  channel = 7
 }
-    stream<f32> _stream_arg1#24 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#4 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 38
+  channel = 2
 }
-    stream<f32> _stream_arg1#25 = relative_stream(1, 0) {
+    stream<f32> _stream_arg1#5 = relative_stream(1, 0) {
   hops = [(1, 0)], 
-  channel = 39
+  channel = 3
 }
   }
   dataflow u16 i#11, u16 j#11 in [1:747:2 , 0:1:2] {
-    stream<f32> _stream_arg0#18 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 40
+  channel = 4
 }
-    stream<f32> _stream_arg0#19 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 41
+  channel = 5
 }
-    stream<f32> _stream_arg0#20 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 42
+  channel = 6
 }
-    stream<f32> _stream_arg0#21 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 43
+  channel = 7
 }
   }
   dataflow u16 i#11, u16 j#11 in [2:747:2 , 0:1:2] {
-    stream<f32> _stream_arg0#18 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#2 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 40
+  channel = 4
 }
-    stream<f32> _stream_arg0#19 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#3 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 41
+  channel = 5
 }
-    stream<f32> _stream_arg0#20 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#4 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 42
+  channel = 6
 }
-    stream<f32> _stream_arg0#21 = relative_stream(0, 1) {
+    stream<f32> _stream_arg0#5 = relative_stream(0, 1) {
   hops = [(0, 1)], 
-  channel = 43
+  channel = 7
 }
   }
   compute u16 i#5, u16 j#5 in [0:1:2 , 990:991:2] {
-    await receive(arg1_0_0_0, _arg1[i#5, j#5])
+    await receive(arg1_0_0_0, _arg1[i#5, (j#5 - 1)])
     awaitall
     completion _send_comp = send(arg1_0_0_0, _stream_arg1#2)
     await _send_comp
@@ -625,33 +625,33 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     awaitall
   }
   compute u16 i#5, u16 j#5 in [0:1:2 , 1:990:2] {
-    await receive(arg1_0_0_0, _arg1[i#5, j#5])
+    await receive(arg1_0_0_0, _arg1[i#5, (j#5 - 1)])
     awaitall
-    completion _send_comp = send(arg1_0_0_0, _stream_arg1#6)
+    completion _send_comp = send(arg1_0_0_0, _stream_arg1#2)
     await _send_comp
-    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#8)
+    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#4)
     await _send_comp#3
     awaitall
   }
   compute u16 i#5, u16 j#5 in [0:1:2 , 2:990:2] {
-    await receive(arg1_0_0_0, _arg1[i#5, j#5])
+    await receive(arg1_0_0_0, _arg1[i#5, (j#5 - 1)])
     awaitall
-    completion _send_comp = send(arg1_0_0_0, _stream_arg1#6)
+    completion _send_comp = send(arg1_0_0_0, _stream_arg1#2)
     await _send_comp
-    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#8)
+    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#4)
     await _send_comp#3
     awaitall
   }
   compute u16 i#3, u16 j#3 in [1:746:2 , 990:991:2] {
-    await receive(arg2_0_0_0, _arg2[i#3, j#3])
-    await receive(arg3_0_0_0, _arg3[i#3, j#3])
-    await receive(arg0_0_0_0, _arg0[i#3, j#3])
-    await receive(arg1_0_0_0, _arg1[i#3, j#3])
+    await receive(arg2_0_0_0, _arg2[(i#3 - 1), (j#3 - 1)])
+    await receive(arg3_0_0_0, _arg3[(i#3 - 1), (j#3 - 1)])
+    await receive(arg0_0_0_0, _arg0[(i#3 - 1), j#3])
+    await receive(arg1_0_0_0, _arg1[i#3, (j#3 - 1)])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#10) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#2) {
       _temp_0_0_0#1[k] = (arg1_0_0_0[k] + x)
     }
-    completion _send_comp = send(arg1_0_0_0, _stream_arg1#11)
+    completion _send_comp = send(arg1_0_0_0, _stream_arg1#3)
     await _send_comp
     await _recv_comp
     await map i32 k#1 in [0:320:1] {
@@ -677,10 +677,10 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     await map i32 k#7 in [0:320:1] {
       i16_0_0_0#3[k#7] = (_temp_0_0_0#5[k#7] * arg2_0_0_0[k#7])
     }
-    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#12) {
+    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#4) {
       i19_0_0_0#3[k#8] = (arg1_0_0_0[k#8] + x#3)
     }
-    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#13)
+    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#5)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#9 in [0:320:1] {
@@ -700,20 +700,19 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     }
     awaitall
     await send(arg4_0_0_0, __kernel_out_0[(i#3 - 1), (j#3 - 1)])
-    awaitall
     await send(arg5_0_0_0, __kernel_out_1[(i#3 - 1), (j#3 - 1)])
     awaitall
   }
   compute u16 i#3, u16 j#3 in [2:746:2 , 990:991:2] {
-    await receive(arg2_0_0_0, _arg2[i#3, j#3])
-    await receive(arg3_0_0_0, _arg3[i#3, j#3])
-    await receive(arg0_0_0_0, _arg0[i#3, j#3])
-    await receive(arg1_0_0_0, _arg1[i#3, j#3])
+    await receive(arg2_0_0_0, _arg2[(i#3 - 1), (j#3 - 1)])
+    await receive(arg3_0_0_0, _arg3[(i#3 - 1), (j#3 - 1)])
+    await receive(arg0_0_0_0, _arg0[(i#3 - 1), j#3])
+    await receive(arg1_0_0_0, _arg1[i#3, (j#3 - 1)])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#11) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#3) {
       _temp_0_0_0#1[k] = (arg1_0_0_0[k] + x)
     }
-    completion _send_comp = send(arg1_0_0_0, _stream_arg1#10)
+    completion _send_comp = send(arg1_0_0_0, _stream_arg1#2)
     await _send_comp
     await _recv_comp
     await map i32 k#1 in [0:320:1] {
@@ -739,10 +738,10 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     await map i32 k#7 in [0:320:1] {
       i16_0_0_0#3[k#7] = (_temp_0_0_0#5[k#7] * arg2_0_0_0[k#7])
     }
-    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#13) {
+    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#5) {
       i19_0_0_0#3[k#8] = (arg1_0_0_0[k#8] + x#3)
     }
-    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#12)
+    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#4)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#9 in [0:320:1] {
@@ -762,24 +761,23 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     }
     awaitall
     await send(arg4_0_0_0, __kernel_out_0[(i#3 - 1), (j#3 - 1)])
-    awaitall
     await send(arg5_0_0_0, __kernel_out_1[(i#3 - 1), (j#3 - 1)])
     awaitall
   }
   compute u16 i#3, u16 j#3 in [746:747:2 , 990:991:2] {
-    await receive(arg2_0_0_0, _arg2[i#3, j#3])
-    await receive(arg3_0_0_0, _arg3[i#3, j#3])
-    await receive(arg0_0_0_0, _arg0[i#3, j#3])
-    await receive(arg1_0_0_0, _arg1[i#3, j#3])
+    await receive(arg2_0_0_0, _arg2[(i#3 - 1), (j#3 - 1)])
+    await receive(arg3_0_0_0, _arg3[(i#3 - 1), (j#3 - 1)])
+    await receive(arg0_0_0_0, _arg0[(i#3 - 1), j#3])
+    await receive(arg1_0_0_0, _arg1[i#3, (j#3 - 1)])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#15) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#3) {
       _temp_0_0_0#7[k] = (arg1_0_0_0[k] + x)
     }
     await _recv_comp
     await map i32 k#1 in [0:320:1] {
       i16_0_0_0#4[k#1] = (_temp_0_0_0#7[k#1] * arg2_0_0_0[k#1])
     }
-    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#7) {
+    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#3) {
       i19_0_0_0#4[k#2] = (arg0_0_0_0[k#2] + x#1)
     }
     await _recv_comp#1
@@ -792,14 +790,14 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     await map i32 k#5 in [0:320:1] {
       arg4_0_0_0#2[k#5] = (arg3_0_0_0[k#5] * i21_0_0_0#3[k#5])
     }
-    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#9) {
+    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#5) {
       _temp_0_0_0#9[k#6] = (arg0_0_0_0[k#6] + x#2)
     }
     await _recv_comp#2
     await map i32 k#7 in [0:320:1] {
       i16_0_0_0#5[k#7] = (_temp_0_0_0#9[k#7] * arg2_0_0_0[k#7])
     }
-    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#17) {
+    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#5) {
       i19_0_0_0#5[k#8] = (arg1_0_0_0[k#8] + x#3)
     }
     await _recv_comp#3
@@ -820,29 +818,28 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     }
     awaitall
     await send(arg4_0_0_0, __kernel_out_0[(i#3 - 1), (j#3 - 1)])
-    awaitall
     await send(arg5_0_0_0, __kernel_out_1[(i#3 - 1), (j#3 - 1)])
     awaitall
   }
   compute u16 i#3, u16 j#3 in [1:746:2 , 1:990:2] {
-    await receive(arg2_0_0_0, _arg2[i#3, j#3])
-    await receive(arg3_0_0_0, _arg3[i#3, j#3])
-    await receive(arg0_0_0_0, _arg0[i#3, j#3])
-    await receive(arg1_0_0_0, _arg1[i#3, j#3])
+    await receive(arg2_0_0_0, _arg2[(i#3 - 1), (j#3 - 1)])
+    await receive(arg3_0_0_0, _arg3[(i#3 - 1), (j#3 - 1)])
+    await receive(arg0_0_0_0, _arg0[(i#3 - 1), j#3])
+    await receive(arg1_0_0_0, _arg1[i#3, (j#3 - 1)])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#18) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#2) {
       _temp_0_0_0#11[k] = (arg1_0_0_0[k] + x)
     }
-    completion _send_comp = send(arg1_0_0_0, _stream_arg1#19)
+    completion _send_comp = send(arg1_0_0_0, _stream_arg1#3)
     await _send_comp
     await _recv_comp
     await map i32 k#1 in [0:320:1] {
       i16_0_0_0#6[k#1] = (_temp_0_0_0#11[k#1] * arg2_0_0_0[k#1])
     }
-    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#10) {
+    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#2) {
       i19_0_0_0#6[k#2] = (arg0_0_0_0[k#2] + x#1)
     }
-    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#11)
+    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#3)
     await _send_comp#1
     await _recv_comp#1
     await map i32 k#3 in [0:320:1] {
@@ -854,19 +851,19 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     await map i32 k#5 in [0:320:1] {
       arg4_0_0_0#3[k#5] = (arg3_0_0_0[k#5] * i21_0_0_0#5[k#5])
     }
-    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#12) {
+    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#4) {
       _temp_0_0_0#13[k#6] = (arg0_0_0_0[k#6] + x#2)
     }
-    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#13)
+    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#5)
     await _send_comp#2
     await _recv_comp#2
     await map i32 k#7 in [0:320:1] {
       i16_0_0_0#7[k#7] = (_temp_0_0_0#13[k#7] * arg2_0_0_0[k#7])
     }
-    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#20) {
+    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#4) {
       i19_0_0_0#7[k#8] = (arg1_0_0_0[k#8] + x#3)
     }
-    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#21)
+    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#5)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#9 in [0:320:1] {
@@ -886,29 +883,28 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     }
     awaitall
     await send(arg4_0_0_0, __kernel_out_0[(i#3 - 1), (j#3 - 1)])
-    awaitall
     await send(arg5_0_0_0, __kernel_out_1[(i#3 - 1), (j#3 - 1)])
     awaitall
   }
   compute u16 i#3, u16 j#3 in [1:746:2 , 2:990:2] {
-    await receive(arg2_0_0_0, _arg2[i#3, j#3])
-    await receive(arg3_0_0_0, _arg3[i#3, j#3])
-    await receive(arg0_0_0_0, _arg0[i#3, j#3])
-    await receive(arg1_0_0_0, _arg1[i#3, j#3])
+    await receive(arg2_0_0_0, _arg2[(i#3 - 1), (j#3 - 1)])
+    await receive(arg3_0_0_0, _arg3[(i#3 - 1), (j#3 - 1)])
+    await receive(arg0_0_0_0, _arg0[(i#3 - 1), j#3])
+    await receive(arg1_0_0_0, _arg1[i#3, (j#3 - 1)])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#18) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#2) {
       _temp_0_0_0#11[k] = (arg1_0_0_0[k] + x)
     }
-    completion _send_comp = send(arg1_0_0_0, _stream_arg1#19)
+    completion _send_comp = send(arg1_0_0_0, _stream_arg1#3)
     await _send_comp
     await _recv_comp
     await map i32 k#1 in [0:320:1] {
       i16_0_0_0#6[k#1] = (_temp_0_0_0#11[k#1] * arg2_0_0_0[k#1])
     }
-    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#11) {
+    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#3) {
       i19_0_0_0#6[k#2] = (arg0_0_0_0[k#2] + x#1)
     }
-    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#10)
+    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#2)
     await _send_comp#1
     await _recv_comp#1
     await map i32 k#3 in [0:320:1] {
@@ -920,19 +916,19 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     await map i32 k#5 in [0:320:1] {
       arg4_0_0_0#3[k#5] = (arg3_0_0_0[k#5] * i21_0_0_0#5[k#5])
     }
-    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#13) {
+    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#5) {
       _temp_0_0_0#13[k#6] = (arg0_0_0_0[k#6] + x#2)
     }
-    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#12)
+    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#4)
     await _send_comp#2
     await _recv_comp#2
     await map i32 k#7 in [0:320:1] {
       i16_0_0_0#7[k#7] = (_temp_0_0_0#13[k#7] * arg2_0_0_0[k#7])
     }
-    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#20) {
+    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#4) {
       i19_0_0_0#7[k#8] = (arg1_0_0_0[k#8] + x#3)
     }
-    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#21)
+    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#5)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#9 in [0:320:1] {
@@ -952,29 +948,28 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     }
     awaitall
     await send(arg4_0_0_0, __kernel_out_0[(i#3 - 1), (j#3 - 1)])
-    awaitall
     await send(arg5_0_0_0, __kernel_out_1[(i#3 - 1), (j#3 - 1)])
     awaitall
   }
   compute u16 i#3, u16 j#3 in [2:746:2 , 1:990:2] {
-    await receive(arg2_0_0_0, _arg2[i#3, j#3])
-    await receive(arg3_0_0_0, _arg3[i#3, j#3])
-    await receive(arg0_0_0_0, _arg0[i#3, j#3])
-    await receive(arg1_0_0_0, _arg1[i#3, j#3])
+    await receive(arg2_0_0_0, _arg2[(i#3 - 1), (j#3 - 1)])
+    await receive(arg3_0_0_0, _arg3[(i#3 - 1), (j#3 - 1)])
+    await receive(arg0_0_0_0, _arg0[(i#3 - 1), j#3])
+    await receive(arg1_0_0_0, _arg1[i#3, (j#3 - 1)])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#19) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#3) {
       _temp_0_0_0#11[k] = (arg1_0_0_0[k] + x)
     }
-    completion _send_comp = send(arg1_0_0_0, _stream_arg1#18)
+    completion _send_comp = send(arg1_0_0_0, _stream_arg1#2)
     await _send_comp
     await _recv_comp
     await map i32 k#1 in [0:320:1] {
       i16_0_0_0#6[k#1] = (_temp_0_0_0#11[k#1] * arg2_0_0_0[k#1])
     }
-    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#10) {
+    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#2) {
       i19_0_0_0#6[k#2] = (arg0_0_0_0[k#2] + x#1)
     }
-    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#11)
+    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#3)
     await _send_comp#1
     await _recv_comp#1
     await map i32 k#3 in [0:320:1] {
@@ -986,19 +981,19 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     await map i32 k#5 in [0:320:1] {
       arg4_0_0_0#3[k#5] = (arg3_0_0_0[k#5] * i21_0_0_0#5[k#5])
     }
-    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#12) {
+    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#4) {
       _temp_0_0_0#13[k#6] = (arg0_0_0_0[k#6] + x#2)
     }
-    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#13)
+    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#5)
     await _send_comp#2
     await _recv_comp#2
     await map i32 k#7 in [0:320:1] {
       i16_0_0_0#7[k#7] = (_temp_0_0_0#13[k#7] * arg2_0_0_0[k#7])
     }
-    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#21) {
+    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#5) {
       i19_0_0_0#7[k#8] = (arg1_0_0_0[k#8] + x#3)
     }
-    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#20)
+    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#4)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#9 in [0:320:1] {
@@ -1018,29 +1013,28 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     }
     awaitall
     await send(arg4_0_0_0, __kernel_out_0[(i#3 - 1), (j#3 - 1)])
-    awaitall
     await send(arg5_0_0_0, __kernel_out_1[(i#3 - 1), (j#3 - 1)])
     awaitall
   }
   compute u16 i#3, u16 j#3 in [2:746:2 , 2:990:2] {
-    await receive(arg2_0_0_0, _arg2[i#3, j#3])
-    await receive(arg3_0_0_0, _arg3[i#3, j#3])
-    await receive(arg0_0_0_0, _arg0[i#3, j#3])
-    await receive(arg1_0_0_0, _arg1[i#3, j#3])
+    await receive(arg2_0_0_0, _arg2[(i#3 - 1), (j#3 - 1)])
+    await receive(arg3_0_0_0, _arg3[(i#3 - 1), (j#3 - 1)])
+    await receive(arg0_0_0_0, _arg0[(i#3 - 1), j#3])
+    await receive(arg1_0_0_0, _arg1[i#3, (j#3 - 1)])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#19) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#3) {
       _temp_0_0_0#11[k] = (arg1_0_0_0[k] + x)
     }
-    completion _send_comp = send(arg1_0_0_0, _stream_arg1#18)
+    completion _send_comp = send(arg1_0_0_0, _stream_arg1#2)
     await _send_comp
     await _recv_comp
     await map i32 k#1 in [0:320:1] {
       i16_0_0_0#6[k#1] = (_temp_0_0_0#11[k#1] * arg2_0_0_0[k#1])
     }
-    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#11) {
+    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#3) {
       i19_0_0_0#6[k#2] = (arg0_0_0_0[k#2] + x#1)
     }
-    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#10)
+    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#2)
     await _send_comp#1
     await _recv_comp#1
     await map i32 k#3 in [0:320:1] {
@@ -1052,19 +1046,19 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     await map i32 k#5 in [0:320:1] {
       arg4_0_0_0#3[k#5] = (arg3_0_0_0[k#5] * i21_0_0_0#5[k#5])
     }
-    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#13) {
+    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#5) {
       _temp_0_0_0#13[k#6] = (arg0_0_0_0[k#6] + x#2)
     }
-    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#12)
+    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#4)
     await _send_comp#2
     await _recv_comp#2
     await map i32 k#7 in [0:320:1] {
       i16_0_0_0#7[k#7] = (_temp_0_0_0#13[k#7] * arg2_0_0_0[k#7])
     }
-    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#21) {
+    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#5) {
       i19_0_0_0#7[k#8] = (arg1_0_0_0[k#8] + x#3)
     }
-    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#20)
+    completion _send_comp#3 = send(arg1_0_0_0, _stream_arg1#4)
     await _send_comp#3
     await _recv_comp#3
     await map i32 k#9 in [0:320:1] {
@@ -1084,27 +1078,26 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     }
     awaitall
     await send(arg4_0_0_0, __kernel_out_0[(i#3 - 1), (j#3 - 1)])
-    awaitall
     await send(arg5_0_0_0, __kernel_out_1[(i#3 - 1), (j#3 - 1)])
     awaitall
   }
   compute u16 i#3, u16 j#3 in [746:747:2 , 1:990:2] {
-    await receive(arg2_0_0_0, _arg2[i#3, j#3])
-    await receive(arg3_0_0_0, _arg3[i#3, j#3])
-    await receive(arg0_0_0_0, _arg0[i#3, j#3])
-    await receive(arg1_0_0_0, _arg1[i#3, j#3])
+    await receive(arg2_0_0_0, _arg2[(i#3 - 1), (j#3 - 1)])
+    await receive(arg3_0_0_0, _arg3[(i#3 - 1), (j#3 - 1)])
+    await receive(arg0_0_0_0, _arg0[(i#3 - 1), j#3])
+    await receive(arg1_0_0_0, _arg1[i#3, (j#3 - 1)])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#23) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#3) {
       _temp_0_0_0#15[k] = (arg1_0_0_0[k] + x)
     }
     await _recv_comp
     await map i32 k#1 in [0:320:1] {
       i16_0_0_0#8[k#1] = (_temp_0_0_0#15[k#1] * arg2_0_0_0[k#1])
     }
-    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#14) {
+    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#2) {
       i19_0_0_0#8[k#2] = (arg0_0_0_0[k#2] + x#1)
     }
-    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#15)
+    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#3)
     await _send_comp#1
     await _recv_comp#1
     await map i32 k#3 in [0:320:1] {
@@ -1116,16 +1109,16 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     await map i32 k#5 in [0:320:1] {
       arg4_0_0_0#4[k#5] = (arg3_0_0_0[k#5] * i21_0_0_0#7[k#5])
     }
-    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#16) {
+    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#4) {
       _temp_0_0_0#17[k#6] = (arg0_0_0_0[k#6] + x#2)
     }
-    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#17)
+    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#5)
     await _send_comp#2
     await _recv_comp#2
     await map i32 k#7 in [0:320:1] {
       i16_0_0_0#9[k#7] = (_temp_0_0_0#17[k#7] * arg2_0_0_0[k#7])
     }
-    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#25) {
+    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#5) {
       i19_0_0_0#9[k#8] = (arg1_0_0_0[k#8] + x#3)
     }
     await _recv_comp#3
@@ -1146,27 +1139,26 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     }
     awaitall
     await send(arg4_0_0_0, __kernel_out_0[(i#3 - 1), (j#3 - 1)])
-    awaitall
     await send(arg5_0_0_0, __kernel_out_1[(i#3 - 1), (j#3 - 1)])
     awaitall
   }
   compute u16 i#3, u16 j#3 in [746:747:2 , 2:990:2] {
-    await receive(arg2_0_0_0, _arg2[i#3, j#3])
-    await receive(arg3_0_0_0, _arg3[i#3, j#3])
-    await receive(arg0_0_0_0, _arg0[i#3, j#3])
-    await receive(arg1_0_0_0, _arg1[i#3, j#3])
+    await receive(arg2_0_0_0, _arg2[(i#3 - 1), (j#3 - 1)])
+    await receive(arg3_0_0_0, _arg3[(i#3 - 1), (j#3 - 1)])
+    await receive(arg0_0_0_0, _arg0[(i#3 - 1), j#3])
+    await receive(arg1_0_0_0, _arg1[i#3, (j#3 - 1)])
     awaitall
-    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#23) {
+    completion _recv_comp = foreach i32 k, f32 x in [0:320:1], receive(_stream_arg1#3) {
       _temp_0_0_0#15[k] = (arg1_0_0_0[k] + x)
     }
     await _recv_comp
     await map i32 k#1 in [0:320:1] {
       i16_0_0_0#8[k#1] = (_temp_0_0_0#15[k#1] * arg2_0_0_0[k#1])
     }
-    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#15) {
+    completion _recv_comp#1 = foreach i32 k#2, f32 x#1 in [0:320:1], receive(_stream_arg0#3) {
       i19_0_0_0#8[k#2] = (arg0_0_0_0[k#2] + x#1)
     }
-    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#14)
+    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#2)
     await _send_comp#1
     await _recv_comp#1
     await map i32 k#3 in [0:320:1] {
@@ -1178,16 +1170,16 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     await map i32 k#5 in [0:320:1] {
       arg4_0_0_0#4[k#5] = (arg3_0_0_0[k#5] * i21_0_0_0#7[k#5])
     }
-    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#17) {
+    completion _recv_comp#2 = foreach i32 k#6, f32 x#2 in [0:320:1], receive(_stream_arg0#5) {
       _temp_0_0_0#17[k#6] = (arg0_0_0_0[k#6] + x#2)
     }
-    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#16)
+    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#4)
     await _send_comp#2
     await _recv_comp#2
     await map i32 k#7 in [0:320:1] {
       i16_0_0_0#9[k#7] = (_temp_0_0_0#17[k#7] * arg2_0_0_0[k#7])
     }
-    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#25) {
+    completion _recv_comp#3 = foreach i32 k#8, f32 x#3 in [0:320:1], receive(_stream_arg1#5) {
       i19_0_0_0#9[k#8] = (arg1_0_0_0[k#8] + x#3)
     }
     await _recv_comp#3
@@ -1208,25 +1200,24 @@ kernel @uvbke<>(stream<f32, 320>[746, 991] readonly _arg0, stream<f32, 320>[747,
     }
     awaitall
     await send(arg4_0_0_0, __kernel_out_0[(i#3 - 1), (j#3 - 1)])
-    awaitall
     await send(arg5_0_0_0, __kernel_out_1[(i#3 - 1), (j#3 - 1)])
     awaitall
   }
   compute u16 i#4, u16 j#4 in [1:747:2 , 0:1:2] {
-    await receive(arg0_0_0_0, _arg0[i#4, j#4])
+    await receive(arg0_0_0_0, _arg0[(i#4 - 1), j#4])
     awaitall
-    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#18)
+    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#2)
     await _send_comp#1
-    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#20)
+    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#4)
     await _send_comp#2
     awaitall
   }
   compute u16 i#4, u16 j#4 in [2:747:2 , 0:1:2] {
-    await receive(arg0_0_0_0, _arg0[i#4, j#4])
+    await receive(arg0_0_0_0, _arg0[(i#4 - 1), j#4])
     awaitall
-    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#18)
+    completion _send_comp#1 = send(arg0_0_0_0, _stream_arg0#2)
     await _send_comp#1
-    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#20)
+    completion _send_comp#2 = send(arg0_0_0_0, _stream_arg0#4)
     await _send_comp#2
     awaitall
   }
