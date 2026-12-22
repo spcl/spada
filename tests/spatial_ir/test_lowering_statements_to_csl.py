@@ -129,6 +129,27 @@ def test_for_negative_step_iterates_downwards():
     assert 'const k: i32 = 2 - 1 * __it_k;' in code, code
 
 
+def test_suffix_sum_uses_runtime_indices_on_both_sides():
+    kernel = create_inline_spatial_ir("""
+    kernel @suffix_sum<K>(stream<f32, K>[1, 1] readonly inp, stream<f32, K>[1, 1] writeonly out) {
+        place i16 i, i16 j in [0, 0] { f32[K] x }
+        compute i16 i, i16 j in [0, 0] {
+            await receive(x, inp[i, j])
+            for i32 k in [1:K] {
+                x[(K-k)-1] = x[K-k] + x[(K-k)-1]
+            }
+            await send(x, out[i, j])
+        }
+    }
+    """)
+    kernel = passes.constexpr_propagation(passes.concretize_parameters(kernel, K=4))
+    files = {f.filename: f.code for f in lower_spatial_ir_to_csl(kernel, copy_elision=False)}
+    code = files['code_0_0.csl']
+
+    assert 'for (@range(i32, 1, 4, 1)) |k|' in code
+    assert 'x[((4 - k) - 1)] = (x[(4 - k)] + x[((4 - k) - 1)]);' in code
+
+
 def test_send_statement_scalar():
     """Test send statement with scalar types."""
     spatial_ir_code = '''
